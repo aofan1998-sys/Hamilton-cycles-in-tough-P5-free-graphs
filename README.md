@@ -1,4 +1,4 @@
-# Hamilton cycles and toughness in P₅-free graphs
+# Hamilton cycles in tough P₅-free graphs
 
 **Ao Fan and Ruifang Liu**  
 School of Mathematics and Statistics, Zhengzhou University
