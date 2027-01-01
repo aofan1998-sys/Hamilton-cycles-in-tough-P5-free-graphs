@@ -1,0 +1,876 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amsthm,amssymb}
+\usepackage{txfonts}
+\usepackage{microtype}
+\usepackage[letterpaper,textwidth=160mm,textheight=235mm,centering]{geometry}
+\usepackage{indentfirst,needspace,cite}
+\usepackage{color,etoolbox}
+\usepackage[bookmarksnumbered=true,colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\pagestyle{plain}
+\flushbottom
+\setlength{\parskip}{0.5pt plus 1.1pt minus 0.2pt}
+\hyphenpenalty=5000
+\tolerance=1400
+\emergencystretch=1.5em
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{prop}[lem]{Proposition}
+\newtheorem{conj}{Conjecture}[section]
+\newcounter{claimgroup}
+\newtheorem{claim}{Claim}[claimgroup]
+\renewcommand{\theclaim}{\arabic{claim}}
+\providecommand{\theHclaim}{}
+\renewcommand{\theHclaim}{\arabic{claimgroup}.\arabic{claim}}
+\newenvironment{argument}[1][\proofname]
+  {\stepcounter{claimgroup}\begin{proof}[#1]}{\end{proof}}
+\BeforeBeginEnvironment{claim}{\par\Needspace*{6\baselineskip}}
+\BeforeBeginEnvironment{lem}{\par\Needspace*{5\baselineskip}}
+\BeforeBeginEnvironment{prop}{\par\Needspace*{6\baselineskip}}
+\BeforeBeginEnvironment{thm}{\par\Needspace*{4\baselineskip}}
+\BeforeBeginEnvironment{conj}{\par\Needspace*{4\baselineskip}}
+\renewcommand{\proofname}{\normalfont\bfseries Proof}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \newpage\null\vskip 1em
+  \begin{center}
+    {\Large\color{black}\@title\par}%
+    \ifx\@author\@empty\else
+      \vskip 1em{\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}%
+    \fi
+    \ifx\@date\@empty\else\vskip .75em{\normalsize\@date\par}\fi
+  \end{center}\par\vskip 1em}
+\makeatother
+
+\hypersetup{pdftitle={Hamilton cycles in tough P5-free graphs},
+pdfauthor={Ao Fan, Ruifang Liu},pdfsubject={Toughness and Hamilton cycles in P5-free graphs}}
+
+\begin{document}
+
+\title{Hamilton cycles in tough $P_5$-free graphs}
+\author{{\bfseries Ao Fan, Ruifang Liu}\thanks{Corresponding author. E-mail addresses: rfliu@zzu.edu.cn (R. Liu), fanaozzu@163.com (A. Fan).}\\
+{\footnotesize School of Mathematics and Statistics, Zhengzhou University, Zhengzhou, Henan 450001, China}}
+\date{}
+\maketitle
+{\flushleft\large\bf Abstract}
+A graph $G$ is said to be $R$-free if $G$ does not contain $R$ as an induced subgraph. Earlier results established Chv\'atal's toughness conjecture for $R$-free graphs whenever $R\in\{5P_1, P_2\cup 3P_1, 2P_2\cup P_1, P_3\cup 2P_1, P_2\cup P_3, P_4\cup P_1\}$. Among the seven linear forests on five vertices, only the case $R=P_5$ remained. In this paper, we prove that every $2$-tough $P_5$-free graph of order at least three has a Hamilton cycle.
+
+\begin{flushleft}
+\textbf{Keywords:} toughness; Hamilton cycle; $P_5$-free graph; path cover
+\end{flushleft}
+\textbf{AMS Classification:} 05C45; 05C42
+
+\section{Introduction}
+
+Let $G$ be a finite simple graph with vertex set $V(G)$ and edge set $E(G)$. Let $n=|V(G)|$ and $m=|E(G)|$ denote the order and size of $G$, respectively. For distinct vertices $u,v\in V(G)$, we write $u\sim v$ if $uv\in E(G)$ and $u\nsim v$ otherwise. For a vertex $v\in V(G)$, let $N_G(v)$ denote its neighborhood and let $d_G(v)=|N_G(v)|$ be its degree. For a vertex subset $S\subseteq V(G)$, let $G[S]$ be the subgraph of $G$ induced by $S$, and write $G-S=G[V(G)\setminus S]$ and $N_G(S)=\{v\in V(G)\setminus S:N_G(v)\cap S\ne\emptyset\}$. Let $N_S(v)=N_G(v)\cap S$. We write $\alpha(G)$ and $c(G)$ for the independence number and the number of components of $G$, respectively. A path or cycle containing every vertex of $G$ is called a \emph{Hamilton path} or a \emph{Hamilton cycle} of $G$, respectively.
+
+Chv\'atal~\cite{Chvatal1973} introduced the \emph{toughness} $\tau(G)$ of a graph $G$. A set $S\subseteq V(G)$ is a \emph{vertex cut} of $G$ if $c(G-S)\ge2$. For a noncomplete graph $G$, the toughness of $G$ is defined as
+\[
+ \tau(G)=\min\left\{\frac{|S|}{c(G-S)}:S\subseteq V(G),\ c(G-S)\ge2\right\}.
+\]
+If $G$ is complete, we set $\tau(G)=\infty$. For a real number $t\ge0$, a graph $G$ is \emph{$t$-tough} if $\tau(G)\ge t$. Since deleting $k\ge1$ vertices from a cycle leaves at most $k$ paths, every graph with a Hamilton cycle is $1$-tough. The converse does not hold. This led Chv\'atal to propose the following conjecture.
+
+\begin{conj}[Chv\'atal {\cite{Chvatal1973}}]\label{conj:toughness}
+There exists a constant $t_0>0$ such that every $t_0$-tough graph of order at least three has a Hamilton cycle.
+\end{conj}
+
+Bauer, Broersma and Veldman~\cite{BBV} constructed $(\frac94-\varepsilon)$-tough graphs without a Hamilton path for arbitrarily small $\varepsilon>0$. Hence $t_0\ge\frac94$ in Conjecture~\ref{conj:toughness}. For a survey of earlier results, we refer the reader to Bauer, Broersma and Schmeichel~\cite{BBS}. In a recent preprint, Chen, Folz and Shan~\cite{CFS} state in Theorem~1.2 that every $10^{52}$-tough graph of order at least three is \emph{Hamilton-connected}, that is, each pair of distinct vertices is joined by a Hamilton path. Taking two adjacent vertices as the endvertices of such a path gives a Hamilton cycle.
+
+Smaller toughness bounds suffice for several classes of graphs defined by forbidden induced subgraphs. Given a graph $R$, we say that $G$ is \emph{$R$-free} if $G$ does not contain $R$ as an induced subgraph. Let $P_k$ and $K_k$ denote the path and the complete graph on $k\ge1$ vertices, respectively, and let $C_k$ denote the cycle on $k\ge3$ vertices. We use $\cup$ to denote the disjoint union of graphs and $jR$ to denote the disjoint union of $j\ge1$ copies of $R$. A \emph{linear forest} is a graph in which every component is a path, possibly of order one.
+
+Let $G$ be a graph of order at least three. If $G$ is $P_4$-free, then by Theorem~4.4(2) of Jung~\cite{Jung}, $G$ has a Hamilton cycle if and only if it is $1$-tough. The sufficiency also follows from Theorem~1 of Li, Broersma and Zhang~\cite{LBZ}. By their Theorem~2, if $R$ has order at least three and every $1$-tough $R$-free graph of order at least three has a Hamilton cycle, then $R$ is an induced subgraph of $P_4\cup P_1$. Thus, $1$-toughness does not suffice for $P_5$-free graphs.
+
+Since the two end edges of a $P_5$ induce a $2K_2$, every $2K_2$-free graph is $P_5$-free. For $2K_2$-free graphs of order at least three, Broersma, Patel and Pyatkin~\cite{BPP} proved that $25$-toughness guarantees a Hamilton cycle. Shan~\cite{Shan2k} lowered the bound to $3$, and Ota and Sanka~\cite{OS} further reduced it to $2$. In Problem~1.8, Ota and Sanka~\cite{OS} asked whether $\frac32$-toughness suffices. Chen, Fan and Liu~\cite{CFL} gave an affirmative answer.
+
+Among the seven linear forests on five vertices, six are disconnected. For $R=5P_1$, $2$-toughness suffices by the theorem of Chv\'atal and Erd\H{o}s~\cite{CE}. Indeed, every $5P_1$-free graph $G$ satisfies $\alpha(G)\le4$, and every noncomplete $2$-tough graph is $4$-connected since each vertex cut has size at least four. Complete graphs of order at least three have Hamilton cycles.
+
+For $(P_4\cup P_1)$-free graphs, Shan~\cite{ShanP4} proved that $23$-toughness guarantees a Hamilton cycle, and Lu, Wu and Zhou~\cite{LWZ} lowered this bound to $7$. Shan and Tanyel~\cite{ST} proved that $11$-toughness suffices for $(2P_2\cup P_1)$-free graphs, and Shan~\cite{ShanP3} proved that $15$-toughness suffices for $(P_2\cup P_3)$-free graphs. Gao and Shan~\cite{GS} obtained a bound of $7$ for $(P_3\cup 2P_1)$-free graphs. Taking $k=2$ in Theorem~1.1 of Liu and Tian~\cite{LT}, we see that every $4$-connected $1$-tough $(P_3\cup 2P_1)$-free graph has a Hamilton cycle. For $(P_2\cup 3P_1)$-free graphs, the same conclusion follows from Theorem~5 of Xu, Li and Zhou~\cite{XLZ} with $k=3$ (see also Theorem~1.6 of Ota and Sanka~\cite{OSK}). Thus, $2$-toughness suffices in both cases.
+
+The only remaining linear forest on five vertices is $P_5$. A \emph{$2$-factor} of $G$ is a spanning $2$-regular subgraph of $G$. Enomoto, Jackson, Katerinis and Saito~\cite{EJKS} proved that every $2$-tough graph of order at least three has a $2$-factor. For $P_5$-free graphs, Grimm, Johnsen and Shan~\cite{GJS} proved that $\frac32$-toughness suffices for a $2$-factor. This also follows from the result of Sanka~\cite{Sanka} on $(P_4\cup P_{10})$-free graphs, since $P_{10}$ contains an induced $P_5$.
+
+A Hamilton cycle is a connected $2$-factor. In this paper, we prove the following result.
+
+\begin{thm}\label{main}
+Let $G$ be a $P_5$-free graph of order $n\ge3$. If $\tau(G)\ge2$, then $G$ has a~Hamilton~cycle.
+\end{thm}
+
+We first outline the proof of Theorem~\ref{main}. A \emph{diamond} is the graph obtained from $K_4$ by deleting an edge. Chiba, Furuya and Tsuchiya~\cite{CFT} proved that every $2$-connected $P_5$-free graph $G$ with no induced diamond has a longest cycle $C$ such that $V(G)\setminus V(C)$ is independent. Here we allow induced diamonds. Let $C$ be an arbitrary longest cycle of a non-Hamiltonian $2$-tough $P_5$-free graph $G$. Let $H$ be a component of $G-V(C)$ and let $A_0=N_G(V(H))$. Since no two vertices of $A_0$ are consecutive on $C$, the graph $C-A_0$ consists of $|A_0|$ vertex-disjoint paths.
+
+Let $F$ be a component of $G-A_0$ distinct from $H$, and let $r$ be the number of these paths contained in $F$. We show that there exists a set $S\subseteq V(F)$ such that $2c(F-S)-|S|\ge r$. Summing these inequalities over all such components gives a contradiction to the $2$-toughness of $G$. To prove the inequality, we retain the portions of $C$ between the $r$ paths and consider all possible ways of joining them through $F$.
+
+In Section~\ref{sec:local}, we give a stronger form of this inequality (see Proposition~\ref{local}) and derive some properties of a minimum counterexample. In Section~\ref{sec:forest}, we construct a linear forest covering all the prescribed vertices (see Lemma~\ref{forest}). In Section~\ref{sec:join}, we join the paths of this forest and complete the proof of Theorem~\ref{main}.
+
+\section{Preliminaries}\label{sec:local}
+
+For an edge $e$ of a graph $G$, let $G-e$ denote the graph obtained from $G$ by deleting $e$. A path with endvertices $x$ and $y$ is called an \emph{$(x,y)$-path}. Let $A$ and $B$ be disjoint vertex subsets of $G$. We say that $A$ is \emph{complete to} $B$ if $uv\in E(G)$ for all $u\in A$ and $v\in B$, and \emph{anticomplete to} $B$ if no edge joins $A$ and $B$. For $A=\{u\}$, we write $u$ in place of $\{u\}$. When no confusion can arise, we identify an induced subgraph with its vertex set. In particular, for an induced subgraph $F$ of $G$ and a vertex $v\in V(G)\setminus V(F)$, we write $N_F(v)=N_G(v)\cap V(F)$.
+
+A \emph{path cover} of a graph $J$ is a collection of vertex-disjoint paths covering $V(J)$. A path may consist of a single vertex. Let $p(J)$ denote the minimum number of paths in a path cover of $J$, and let
+\[
+ \varphi(J)=\max_{S\subseteq V(J)}\bigl(2c(J-S)-|S|\bigr).
+\]
+Here $S$ need not be a vertex cut. Both parameters are zero for the empty graph. By Lemma~4 of Bari and O'Sullivan~\cite{BO}, $p(J)$ is additive over the components of $J$. The same holds for $\varphi(J)$ by definition. For $S\subseteq V(J)$, we have
+\begin{equation}\label{cost}
+ \varphi(J)\ge\varphi(J-S)-|S|,\qquad
+ \varphi(J)\ge2\quad\text{if }V(J)\ne\emptyset.
+\end{equation}
+Indeed, if $T$ attains the maximum in the definition of $\varphi(J-S)$, then deleting $S\cup T$ from $J$ gives the first inequality. Taking $S=\emptyset$ in the definition of $\varphi(J)$ gives the second.
+
+A nonempty set $K\subseteq V(F)$ is a \emph{module} of a graph $F$ if every vertex outside $K$ is complete or anticomplete to $K$. A module $K$ is \emph{proper} if $K\ne V(F)$. We shall use the following property of $P_5$-free graphs.
+
+Let $F$ be an induced subgraph of a $P_5$-free graph $G$, and let $s,h\in V(G)\setminus V(F)$ with $s\sim h$ and $N_F(h)=\emptyset$. Let $D$ be a component of $F-N_F(s)$. Applying Lemma~2.7 in Nguyen~\cite{Nguyen} to the anticomplete connected sets $\{h,s\}$ and $V(D)$, we see that each vertex of $N_F(s)$ is complete or anticomplete to $D$. Thus, $V(D)$ is a module of $F$.
+
+This module condition is inherited by induced subgraphs. For an induced subgraph $J$ of $F$, each component of $J-N_J(s)$ is a component of $J[V(J)\cap V(D)]$ for some such $D$ and hence is a module of $J$ by the restriction and transitivity of modules (see Section~3.1 of Dyer et al.~\cite{DJMV}).
+
+We next describe the paths that arise when we delete a set of pairwise nonconsecutive vertices from a cycle. Let $F$ be a nonempty connected $P_5$-free graph and let $r\ge2$ be an integer. Add $r$ pairwise vertex-disjoint edges with all their endvertices outside $F$. We call these edges \emph{fixed edges} and their endvertices \emph{ports}. For each port $s$, prescribe its neighborhood $N_F(s)$ in $F$ so that every component of $F-N_F(s)$ is a module of $F$. No other edges are added. We call $s$ a \emph{universal port} if $N_F(s)=V(F)$, and let $q$ denote the number of universal ports.
+
+Suppose that the resulting graph contains a cycle $C$ through all the fixed edges. Deleting the ports from $C$ leaves $r$ vertex-disjoint nonempty paths in $F$, which we call the \emph{segments} of $C$. Let $M=V(C)\cap V(F)$. We wish to find a path with both endvertices at ports containing all the fixed edges and all the vertices of $M$. We call such a path a \emph{solution}. The fixed edges may occur in any order and in either direction, and the path may contain vertices of $V(F)\setminus M$.
+
+Each fixed edge will represent the portion of a cycle between two consecutive segments. We recover this portion by replacing the fixed edge by the corresponding path. For a one-vertex path, we use two distinct ports with the same neighborhood in $F$ and contract the fixed edge afterwards. Thus, the two end positions are counted separately.
+
+\begin{prop}\label{local}
+Let $F$, $C$, $M$, $r$ and $q$ be as above. If there is no solution, then
+\[
+ \varphi(F)\ge r+\frac q2.
+\]
+\end{prop}
+
+For Theorem~\ref{main}, the bound $\varphi(F)\ge r$ suffices. We need the term $\frac q2$ in Proposition~\ref{local} to estimate $\varphi(J)$ in terms of $p(J)$ for induced subgraphs $J$ of a minimum counterexample. We first explain how the fixed edges arise.
+
+Let $G$ be a $P_5$-free graph and let $C$ be a longest cycle among all cycles of $G$ containing a prescribed vertex set. Let $H$ be a component of $G-V(C)$ and let $A_0=N_G(V(H))$. Suppose that $A_0\ne\emptyset$. Then $A_0\subseteq V(C)$. Since no longer cycle contains $V(C)$, no two vertices of $A_0$ are consecutive on $C$ (see Ning and Zhang~\cite{NZ}). Thus, $C-A_0$ consists of $|A_0|$ vertex-disjoint nonempty paths.
+
+For each component $F$ of $G-A_0$ distinct from $H$, let $r(F)$ be the number of these paths contained in $F$. Fix an orientation of $C$. For each of the $r(F)$ paths, consider the vertex immediately preceding its initial vertex and the vertex immediately following its terminal vertex on $C$. Let $q(F)$ be the number of these $2r(F)$ positions occupied by vertices complete to $F$, counting multiplicities.
+
+Suppose that $r(F)\ge2$. Take the $r(F)$ paths in $F$ as segments and replace the intervening paths of $C$ by fixed edges. Each port corresponds to a vertex $s\in A_0$. Since $s$ has a neighbor $h\in V(H)$ and $N_F(h)=\emptyset$, every component of $F-N_F(s)$ is a module of $F$. If there is a solution, then replacing the fixed edges by the corresponding paths gives a path containing all the vertices of $C$. Its endvertices belong to distinct intervening paths and hence are distinct vertices of $A_0$. Joining them by a path through $H$ yields a longer cycle containing $V(C)$, a contradiction. Consequently, whenever Proposition~\ref{local} holds for this choice of $F$ and the fixed edges, we have
+\begin{equation}\label{long}
+ \varphi(F)\ge r(F)+\frac{q(F)}2.
+\end{equation}
+If $r(F)\le1$, then~\eqref{long} follows from~\eqref{cost} and $q(F)\le2r(F)$.
+
+Suppose to the contrary that Proposition~\ref{local} does not hold. Among all counterexamples, we first minimize $|V(F)|$ and then, subject to this, maximize $|M|$. Subject to both conditions, we choose a counterexample with as few edges joining the ports to $F$ as possible. In making these choices, we allow $r$ and the prescribed neighborhoods of the ports to vary. Let $\sigma=r+\frac q2$. Then
+\begin{equation}\label{target}
+ \varphi(F)<\sigma\le 2r.
+\end{equation}
+By the maximality of $|M|$, every cycle containing $M$ and all the fixed edges meets $F$ precisely in $M$. Indeed, a solution for such a cycle is also a solution for $C$. Thus, we may replace $C$ by any cycle containing $M$ and all the fixed edges.
+
+We first apply~\eqref{long} to a graph obtained by adding a clique to an induced subgraph of $F$.
+
+\begin{lem}\label{paths}
+Let $J$ be a nonempty induced subgraph of $F$. Then $\varphi(J)\ge2p(J)$.
+\end{lem}
+\begin{proof}
+Let $p=p(J)$. If $p=1$, then the result follows from~\eqref{cost}. If $E(J)=\emptyset$, then $\varphi(J)\ge2c(J)=2p$. Thus, we may assume that $p\ge2$ and $E(J)\ne\emptyset$.
+
+Let $G'$ be the graph obtained from $J$ by adding a clique $B$ of order $p-1$ and joining each vertex of $B$ to every vertex of $J$. Since no vertex of $B$ belongs to an induced $P_5$, the graph $G'$ is $P_5$-free. Choose a longest cycle $C'$ of $G'$ containing $B$. Such a cycle exists since $B$ together with the endvertices of an edge of $J$ induces a complete graph of order at least three. Since $p\ge2$, it follows from Lemma~3 of Bari and O'Sullivan~\cite{BO} that $G'$ has no Hamilton cycle.
+
+Let $H$ be a component of $G'-V(C')$ and let $X=N_J(V(H))$. Apply the construction preceding~\eqref{long} to $G'$ and $C'$ with $B$ as the prescribed set. Then $A_0=B\cup X$. Each component $D$ of $J-X$ distinct from $H$ is a proper induced subgraph of $F$, since $V(D)\cap V(H)=\emptyset$. Hence~\eqref{long} holds for $D$ by the minimality of $|V(F)|$ if $r(D)\ge2$, and by~\eqref{cost} otherwise.
+
+Since no two vertices of $A_0$ are consecutive on $C'$, each vertex of $B$ contributes two positions to the sum of the $q(D)$. Thus,
+\[
+ \sum_{D\ne H}r(D)=|A_0|\qquad\text{and}\qquad
+ \sum_{D\ne H}q(D)\ge2|B|,
+\]
+where the sums are taken over the components of $J-X$ distinct from $H$. By~\eqref{cost} and~\eqref{long}, we obtain
+\begin{align*}
+ \varphi(J)&\ge 2+\sum_{D\ne H}\varphi(D)-|X|\\
+&\ge 2+|A_0|+|B|-|X|=2+2(p-1)=2p.\qedhere
+\end{align*}
+\end{proof}
+
+We next describe how to apply the minimality of $|V(F)|$ to a component $J$ of $F-X$, where $X\subseteq V(F)$. Let the maximal subpaths of the cycle under consideration with all their vertices in $J$ be the new segments. Replace the intervening paths by new fixed edges, retaining the original adjacencies of their endvertices to $J$. Each new port corresponds either to an original port or to a vertex of $X$. For an original port, the required property of the modules follows by taking the induced subgraph $J$ of $F$. For $x\in X$, the property holds if $x$ is complete to $J$. It also holds if $x$ has a neighbor $h\in V(F)\setminus V(J)$ with $N_J(h)=\emptyset$, by the observation preceding Proposition~\ref{local}.
+
+Let $r_J$ denote the number of new segments and let $q_J$ denote the number of new ports complete to $J$, where $q_J=0$ if $r_J=0$. Suppose that $J$ is a proper induced subgraph of $F$ and that the prescribed neighborhoods satisfy the module condition. If $r_J\ge2$ and there is no solution for $J$, then the minimality of $|V(F)|$ gives
+\begin{equation}\label{smaller}
+ \varphi(J)\ge r_J+\frac{q_J}{2}.
+\end{equation}
+For $r_J\le1$, inequality~\eqref{smaller} follows directly from~\eqref{cost}. We first use~\eqref{smaller} to exclude a segment of order one.
+
+\begin{lem}\label{single}
+Every segment of $C$ has order at least two.
+\end{lem}
+\begin{proof}
+Suppose to the contrary that $u$ is the only vertex of a segment of $C$, and let $p$ and $p'$ be its two neighbors on $C$. Replace the path $pup'$ by a temporary edge $pp'$. Let $C_0$ be a longest cycle containing $pp'$, all the fixed edges and all the vertices of $M\setminus\{u\}$. Then $u\notin V(C_0)$, since otherwise $C_0-pp'$ is a solution. Deleting the ports from $C_0$ leaves $r-1$ nonempty paths in $F$.
+
+Let $B$ be the component of $F-V(C_0)$ containing $u$, and let $X=N_F(V(B))$. By the choice of $C_0$, every vertex of $X$ lies on $C_0$ and no two vertices of $X$ are consecutive on $C_0$. We first show that no edge of $C_0$ joins a port to a vertex of $X$. Otherwise, let $sx\in E(C_0)$, where $s$ is a port and $x\in X$. Interchanging $p$ and $p'$ if necessary, we may assume that the vertices occur on $C_0$ in the order
+\[
+s\,x\cdots p\,p'\cdots s.
+\]
+Deleting $sx$ and $pp'$ from $C_0$ leaves two vertex-disjoint paths, one from $x$ to $p$ and the other from $p'$ to $s$. Since $p'\sim u$, $x$ has a neighbor in $B$ and $B$ is connected, there is a path from $p'$ to $x$ starting with $p'u$ and having all its internal vertices in $B$. Joining the two paths by this path gives a solution with endvertices $p$ and $s$, a contradiction.
+
+For each component $J$ of $F-X$ distinct from $B$, define $r_J$ and $q_J$ with respect to $C_0$. Since each vertex of $X$ is an internal vertex of one of the $r-1$ paths and no two are consecutive, deleting $X$ increases the number of paths by $|X|$. Moreover, each universal port other than possibly $p$ and $p'$ is still adjacent on $C_0$ to a vertex of $F-X$. Thus,
+\[
+ \sum_{J\ne B} r_J=r-1+|X|\qquad\text{and}\qquad
+ \sum_{J\ne B} q_J\ge q-2.
+\]
+
+Suppose that there is a solution for some $J$ with $r_J\ge2$. Replacing the new fixed edges by the corresponding paths of $C_0$ gives a path $Q$ containing $V(C_0)$, all the original fixed edges and $pp'$. Each endvertex of $Q$ belongs to $X$ or is an original port. If both endvertices belong to $X$, then joining them through $B$ yields a cycle containing $pp'$ and all the fixed edges that is longer than $C_0$, a contradiction. If both endvertices are ports, then replacing $pp'$ by $pup'$ gives a solution for $C$.
+
+It remains to consider the case where $Q$ has endvertices $x\in X$ and a port $s$. Orient $Q$ from $x$ to $s$. By symmetry, we may assume that $p$ precedes $p'$ on $Q$. Deleting $pp'$ and joining $p'$ to $x$ through $B$ by a path starting with $p'u$ again gives a solution for $C$, a contradiction.
+
+For every component $J$ of $F-X$ distinct from $B$, each $x\in X$ has a neighbor in $B$ with no neighbor in $J$. Hence the module condition holds. By~\eqref{cost} and~\eqref{smaller}, we obtain
+\begin{align*}
+\varphi(F)&\ge 2+\sum_{J\ne B}\varphi(J)-|X|\\
+&\ge 2+r-1+\frac{q-2}{2}=\sigma,
+\end{align*}
+contrary to~\eqref{target}.
+\end{proof}
+
+An edge joining a port to a vertex of $K\subseteq V(F)$ on a path or a cycle is called an \emph{attachment} at $K$. In the preceding proof we obtained a path whose endvertices need not be ports. The next lemma gives a sufficient condition for replacing such a path by a solution.
+
+\begin{lem}\label{move}
+Let $K$ be a proper module of $F$ and let $X=N_F(K)$. Let $Q$ be a path containing all the vertices of $M$ and all the fixed edges. Suppose that each endvertex of $Q$ belongs to $X$ or is a port. Call the components of $Q-K$ the \emph{outside paths} and mark their end positions occupied by ports. If two distinct outside paths have marked end positions, then there is a solution.
+\end{lem}
+\begin{proof}
+Since $K$ is a module of $F$, every vertex of $X$ is complete to $K$. Each unmarked end position of an outside path is occupied by a vertex of $X$. We shall add a temporary edge joining marked endvertices of distinct outside paths and construct a cycle containing this edge, all the fixed edges and all the vertices of $M$. Deleting the temporary edge then gives a solution.
+
+We first note that if two vertex-disjoint cycles contain edges $xu$ and $yv$, respectively, where $x,y\in X$ and $u,v\in K$, then deleting $xu,yv$ and adding $xv,yu$ yields a single cycle on the same vertex set. In this argument we allow a temporary cycle consisting of two parallel edges.
+
+If both endvertices of $Q$ are ports, then $Q$ is a solution. Suppose first that $Q$ has endvertices $e\in X$ and a port $b$. Orient $Q$ from $e$ to $b$, and choose an outside path $R$ with a marked end position such that $b\notin V(R)$. If the terminal vertex $a$ of $R$ is marked, let $u\in K$ be the successor of $a$ on $Q$. Deleting $au$ and adding $eu$ and the temporary edge $ab$ yields the required cycle.
+
+Suppose that the terminal vertex of $R$ is unmarked. Then its initial vertex $a$ is marked. Let $u\in K$ be the predecessor of $a$ on $Q$. Deleting $ua$ and adding $eu,ab$ yields two cycles. One contains $eu$, and the other contains the edge joining the terminal vertex of $R$ to its successor in $K$. By the preceding observation, we can join these two cycles.
+
+Suppose next that $Q$ has endvertices $e,f\in X$. Orient $Q$ from $e$ to $f$, and let $R_1,R_2$ be two outside paths with marked end positions occurring in this order on $Q$. Choose a marked endvertex $a$ of $R_1$ and a marked endvertex $b$ of $R_2$. If both endvertices of $R_1$ are marked, choose its terminal vertex. If both endvertices of $R_2$ are marked, choose its initial vertex. Let $u,v\in K$ be the neighbors of $a,b$ on $Q$ at the chosen positions, respectively. Delete $au,bv$ and add the temporary edge $ab$.
+
+If the deleted edges occur as $au,vb$ in the orientation of $Q$, then add $eu,fv$. If they occur as $au,bv$ or $ua,vb$, then add $ev,fu$. In each case the three subpaths of $Q$ together with the three new edges form a cycle. In the remaining case, the two edges occur as $ua,bv$. Adding $ev,fu$ yields two cycles, one containing $ev$ and the other containing $R_1$ and $R_2$. By the choice of $a$, the terminal vertex of $R_1$ is unmarked. Hence the latter cycle contains an edge joining $X$ and $K$. Again we can join the two cycles, as desired.
+\end{proof}
+
+Fix an orientation of $C$. Let $u$ and $v$ be the initial vertices of two distinct segments. There is no $(u,v)$-path in $F$ whose internal vertices all belong to $V(F)\setminus M$. Otherwise, deleting the two edges of $C$ entering $u$ and $v$ leaves two vertex-disjoint paths with initial vertices $u$ and $v$, respectively. Joining them by the $(u,v)$-path gives a solution. In particular, the initial vertices of the segments form an independent set in $F$. Reversing the orientation of $C$ gives the same conclusions for the terminal vertices. We use this observation and Lemma~\ref{move} to bound the number of attachments at a proper module.
+
+\begin{lem}\label{modules}
+Let $K$ be a proper module of $F$. Then the following statements hold.\\
+\textup{(i)} There are at most two attachments at $K$ on $C$.\\
+\textup{(ii)} No segment of $C$ is contained in $K$.\\
+\textup{(iii)} If there are two attachments at $K$ on $C$, then no vertex of $N_F(K)$ is an endvertex of a segment.
+\end{lem}
+\begin{proof}
+Let $X=N_F(K)$. We first prove \textup{(iii)} under the assumption that there are at least two attachments at $K$. Suppose that $sx\in E(C)$ for some port $s$ and some $x\in X$. Let $Q=C-sx$. The two attachments at $K$ and the endvertex $s$ of $Q$ give at least three marked end positions in $Q-K$. Since each outside path has only two end positions, Lemma~\ref{move} gives a solution, a contradiction.
+
+To prove \textup{(i)} and \textup{(ii)}, suppose to the contrary that there are at least three attachments at $K$ or that $K$ contains a segment $P$ of $C$. We first show that $X\subseteq M$. In the former case, $K$ contains two initial vertices or two terminal vertices of distinct segments. Since $X$ is complete to $K$, any vertex of $X\setminus M$ would join them by a path of length two, contrary to the observation preceding the lemma. In the latter case, let $uv\in E(P)$, which exists by Lemma~\ref{single}. If $x\in X\setminus M$, then replacing $uv$ by $uxv$ yields a cycle containing all the fixed edges and all the vertices of $M\cup\{x\}$, contrary to the maximality of $|M|$.
+
+In either case there are at least two attachments at $K$. By the first paragraph, no vertex of $X$ is an endvertex of a segment. Suppose that $x,y\in X$ are consecutive on $C$. Let $Q=C-xy$. If there are at least three attachments at $K$, then $Q-K$ has at least three marked end positions. If $K$ contains $P$, then the two ports adjacent to $P$ on $C$ lie on distinct outside paths of $Q$, since $P$ is a subpath of $Q$. In both cases Lemma~\ref{move} gives a solution, a contradiction.
+
+It follows that each vertex of $X$ separates a segment into two subpaths when deleted, and each universal port is counted at an end of a new segment. Thus,
+\[
+ \sum_J r_J=r+|X|\qquad\text{and}\qquad \sum_J q_J\ge q,
+\]
+where the sums are taken over all components $J$ of $F-X$. Since $F$ is connected and $K$ is a proper module, $X\ne\emptyset$. Hence each $J$ is a proper induced subgraph of $F$. If $V(J)\subseteq K$, then $X$ is complete to $J$. Otherwise $J$ is anticomplete to $K$ and each vertex of $X$ has a neighbor in $K$ with no neighbor in $J$. Thus, the module condition holds in both cases.
+
+Suppose that there is a solution for some component $J$ with $r_J\ge2$. Replacing the new fixed edges by the corresponding paths of $C$ gives a path $Q$ as in Lemma~\ref{move}. If $J$ is anticomplete to $K$, then $Q$ contains all the attachments at $K$ on $C$. Thus, three attachments give at least three marked end positions in $Q-K$. If $K$ contains $P$, then $Q$ contains $P$ and its two attachments, and the two corresponding ports lie on distinct outside paths.
+
+Suppose that $V(J)\subseteq K$. Each component of $C-K$ is a subpath of one of the paths represented by the new fixed edges. Two such components remain in distinct components of $Q-K$. Indeed, if they belong to the same represented path, then the subpath of this path between them in $K$ is unchanged. If they belong to different represented paths, then these paths are separated in $Q$ by a nonempty subpath in $J$. Thus, if there are at least three attachments at $K$, then at least two outside paths have marked end positions. If $K$ contains $P$, then $C$ has at least two maximal subpaths in $K$, since $r_J\ge2$ and $J$ is a component of $F[K]$. Hence the two ports adjacent to $P$ lie on distinct outside paths. In each case Lemma~\ref{move} gives a contradiction.
+
+By~\eqref{cost} and~\eqref{smaller}, we have $\varphi(F)\ge\sum_J\varphi(J)-|X|\ge r+\frac q2=\sigma$, contrary to~\eqref{target}.
+\end{proof}
+
+We next show that the complement $\overline F$ of $F$ is connected. Otherwise, since the initial vertices of the segments are pairwise nonadjacent in $F$, they belong to the same component of $\overline F$. Let $K$ be the vertex set of this component. Then $K$ is a proper module of $F$ with at least $r\ge2$ attachments. By Lemma~\ref{modules}~\textup{(i)}, there are exactly two attachments at $K$. Every vertex of $V(F)\setminus K$ is complete to $K$. By Lemma~\ref{modules}~\textup{(iii)}, all the terminal vertices of the segments also belong to $K$. Thus, there are $2r$ attachments at $K$, a contradiction.
+
+By Lemma~\ref{single}, $|V(F)|\ge2$. Since $F$ and $\overline F$ are connected, the maximal proper modules of $F$ form a partition of $V(F)$ by Gallai's modular decomposition theorem~\cite{Gallai}. Any two distinct members of this partition are either complete or anticomplete to each other.
+
+Let $K_1$ and $K_2$ be two members of this partition that are complete to each other. We claim that every port $s$ is complete to at least one of $K_1$ and $K_2$. Otherwise, choose $x_i\in K_i\setminus N_F(s)$ for $i=1,2$. Since $x_1\sim x_2$, both vertices lie in the same component of $F-N_F(s)$. Its vertex set is a proper module of $F$, since $s$ has a neighbor in $F$ on $C$. Thus, it is contained in one member of the partition, a contradiction.
+
+For each maximal proper module $K$, we call the vertex set of each component of $F[K]$ a \emph{block}. Each block is a proper module of $F$ and induces a connected subgraph. Two distinct blocks are either complete or anticomplete to each other. In the former case, we say that the two blocks are \emph{adjacent}. Since adjacent blocks belong to distinct maximal proper modules, every port is complete to at least one of any two adjacent blocks.
+
+For a block $B$, let $\pi(B)$ denote the number of ports complete to $B$. If $B$ and $B'$ are adjacent, then every port is counted at least once in $\pi(B)+\pi(B')$ and each universal port is counted twice. Thus,
+\begin{equation}\label{ports}
+ \pi(B)+\pi(B')\ge2r+q\qquad\text{for adjacent blocks }B,B'.
+\end{equation}
+
+\section{Construction of a linear forest}\label{sec:forest}
+
+Let $B$ be a block of $F$. A maximal nonempty subpath of a path or a cycle with all its vertices in $B$ is called a \emph{visit} to $B$. For a linear forest, we consider the visits on each of its components. Let $p_M(B)$ denote the minimum number of vertex-disjoint paths in $F[B]$ covering $M\cap B$. These paths may contain vertices of $B\setminus M$. In particular, $p_M(B)=0$ if $M\cap B=\emptyset$. An attachment at $B$ is said to be \emph{restricted} if its port is not complete to $B$.
+
+If the two vertices immediately preceding and following a visit to $B$ are complete to $B$, then we may replace the visit by any path in $F[B]$ disjoint from the rest of the cycle. For a restricted attachment, however, one endvertex of the new path must be adjacent to a prescribed port. We first consider the case where there are two attachments at the same block.
+
+\begin{lem}\label{normalize}
+Let $K$ be a block with two attachments on $C$, and let $c$ be the number of visits to $K$ on $C$. If $p_M(K)\le c-1$, then there exist $c-1$ vertex-disjoint paths in $F[K]$ covering $M\cap K$ such that an endvertex of one of these paths is adjacent to one of the two ports at the attachments.
+\end{lem}
+\begin{argument}
+Let $X=N_F(K)$ and $p=p_M(K)$. By Lemma~\ref{modules}~\textup{(ii)}, the two attachments occur at distinct visits. Thus, $|M\cap K|\ge c\ge2$. If fewer than $c-1$ vertex-disjoint paths cover $M\cap K$, we can obtain $c-1$ such paths by successively deleting edges of the paths. This preserves any prescribed endvertex. If $p\le c-2$, choose $p$ paths covering $M\cap K$. The vertex of $K$ at either attachment belongs to one of the paths and can be made an endvertex by deleting at most one edge. Hence we may assume that $p=c-1$.
+
+Suppose to the contrary that no such family of $c-1$ paths exists. Then neither of the two ports is complete to $K$. By the property of adjacent blocks preceding~\eqref{ports}, both ports are complete to $X$. Since $F[K]$ is connected, it is a component of $F-X$. With respect to $F[K]$, the $c$ visits are the new segments and the $2c-2$ new port positions in $X$ are complete to $K$.
+
+If there is a solution for $F[K]$, then the $c$ new fixed edges occur on a path with exactly $c-1$ nonempty subpaths in $K$ between them. These subpaths cover $M\cap K$. If either of the two original ports is joined to $K$ on this path, then we obtain the required family. Otherwise, these two ports are the endvertices of the path. Replacing the new fixed edges by the corresponding paths of $C$ gives a solution for $C$, a contradiction. Hence, by~\eqref{smaller},
+\[
+\varphi(F[K])\ge c+\frac{2c-2}{2}=2c-1.
+\]
+
+We next show that $X\subseteq M$. If every visit to $K$ on $C$ consists of a single vertex, then $|M\cap K|=c$. Since $F[K]$ is connected, there is a path in $F[K]$ joining the two vertices of $K$ at the attachments. This path, together with the uncovered vertices of $M\cap K$ taken as one-vertex paths, gives at most $c-1$ paths and preserves a prescribed endvertex, a contradiction. Thus, some visit contains an edge $uv$. If $x\in X\setminus M$, then replacing $uv$ by $uxv$ contradicts the maximality of $|M|$. Hence $X\subseteq M$.
+
+We use the minimality of the number of edges joining the ports to $F$ to prove the following claim.
+
+\begin{claim}\label{cl:noattach}
+Every cycle containing all the vertices of $M$ and all the fixed edges has an attachment at $K$.
+\end{claim}
+\begin{proof}
+Suppose that $C'$ is such a cycle with no attachment at $K$. For each of the two original ports, delete all its edges to $K$. Since both ports are complete to $X=N_F(K)$, the set $K$ is now a component of the subgraph induced by the nonneighbors of each of these ports in $F$. All the other components are unchanged. Since $K$ is a module of $F$, the prescribed neighborhoods still satisfy the module condition. Neither port was universal, so $q$ is unchanged. The cycle $C'$ is retained, and any solution for $C'$ would also be a solution for $C$. This contradicts the minimality of the number of edges joining the ports to $F$.
+\end{proof}
+
+We now apply Claim~\ref{cl:noattach} to paths obtained by changing the edges of $C$ outside $K$.
+
+\begin{claim}\label{cl:intact}
+There is no path $Q$ containing $M$ and all the fixed edges such that each endvertex of $Q$ lies in $X$ or is a port and the visits to $K$ on $Q$, together with their incident edges, are the same as those on $C$ up to order and orientation.
+\end{claim}
+\begin{proof}
+Suppose that such a path $Q$ exists. If both endvertices of $Q$ are ports, then $Q$ is a solution. Thus, we may orient $Q$ from a vertex $e\in X$ to its other endvertex $f$. Mark the end positions of the components of $Q-K$ as in Lemma~\ref{move}. By that lemma, all marked positions belong to the same component of $Q-K$.
+
+In particular, the two ports at the attachments to $K$ are the endvertices of the same outside path $R_0$. Since each of these two ports has a neighbor in $K$ on $Q$, neither is an endvertex of $Q$. If $f$ is a port, then it gives a marked position on an outside path distinct from $R_0$, a contradiction. Hence $f\in X$. Write
+\[
+Q=R_1\,U\,R_0\,V\,R_2,
+\]
+where $U,V$ are the two visits with attachments at $K$, $R_0$ is an $(s,s')$-path with $s,s'$ the two ports, $R_1$ is an $(e,x)$-path and $R_2$ is a $(y,f)$-path with $x,y\in X$. We allow $e=x$ or $y=f$. The remaining $c-2$ visits to $K$ lie on $R_1$ and $R_2$. Each of them has both its outside neighbors in $X$.
+
+Choose $c-1=p$ vertex-disjoint paths in $F[K]$ covering $M\cap K$. Use $c-2$ of them in place of the visits to $K$ on $R_1$ and $R_2$, and denote the resulting paths by $R'_1$ and $R'_2$, respectively. Let $U_*$ be the remaining path. For an oriented path $R$, let $\overleftarrow{R}$ denote the path $R$ with the reverse orientation. Since $s,s'$ are complete to $X$ and $X$ is complete to $K$, we obtain the cycle
+\[
+ R_0\,\overleftarrow{R'_1}\,U_*\,\overleftarrow{R'_2}\,s.
+\]
+Indeed, the edges $s'x$ and $ys$ join $R_0$ to $R'_1$ and $R'_2$, respectively, and $e,f$ are adjacent to the corresponding endvertices of $U_*$. This cycle contains $M$ and all the fixed edges but has no attachment at $K$, contrary to Claim~\ref{cl:noattach}.
+\end{proof}
+
+If two vertices of $X$ are consecutive on $C$, then deleting the edge joining them gives a path contradicting Claim~\ref{cl:intact}. Moreover, by Lemma~\ref{modules}~\textup{(iii)}, no attachment on $C$ has an endvertex in $X$.
+
+Let $J$ be a component of $F-X$ distinct from $F[K]$. Each vertex of $X$ has a neighbor in $K$ with no neighbor in $J$. If $r_J\ge2$ and there is a solution for $J$, then replacing the new fixed edges by the corresponding paths of $C$ leaves all the visits to $K$ and their incident edges unchanged, since $J$ is anticomplete to $K$. This contradicts Claim~\ref{cl:intact}. Hence~\eqref{smaller} holds for each such $J$.
+
+Since $X\subseteq M$ and no vertex of $X$ is consecutive on $C$ with a port or another vertex of $X$, we have $\sum_J r_J=r+|X|$ and $\sum_Jq_J\ge q$, where the sums are taken over all components of $F-X$, including $F[K]$. It follows that
+\[
+\varphi(F)\ge\sum_J\varphi(J)-|X|\ge r+\frac q2=\sigma,
+\]
+contrary to~\eqref{target}.
+\end{argument}
+
+Choose $C$ with as few restricted attachments as possible among all cycles containing $M$ and all the fixed edges. By the maximality of $|M|$, this choice does not change $M$.
+
+For a block $K$, let $c_K$ denote the number of visits to $K$ on $C$. We claim that
+\begin{equation}\label{minrestricted}
+ c_K=p_M(K)\qquad\text{if $K$ has a restricted attachment on $C$.}
+\end{equation}
+Suppose to the contrary that $c_K>p_M(K)$ for some such block $K$. We shall delete one visit with a restricted attachment and replace the other $c_K-1$ visits by vertex-disjoint paths covering $M\cap K$.
+
+If there is only one restricted attachment at $K$, delete the visit with this attachment. All the outside neighbors of the remaining visits are complete to $K$. A family of $c_K-1$ paths covering $M\cap K$ can be obtained by splitting paths in a minimum cover. If both attachments at $K$ are restricted, then by Lemma~\ref{normalize} there exist $c_K-1$ paths covering $M\cap K$, one of which has an endvertex adjacent to one of the two ports. Retain the visit at this port, use the specified path in its place and delete the visit at the other port.
+
+Let $s$ and $x$ be the two outside neighbors of the deleted visit, where $s$ is the port. By Lemma~\ref{modules}~\textup{(ii)}, $x\in N_F(K)$. Since $s$ is not complete to $K$, it is complete to the block containing $x$. Thus, $sx$ is an edge. Replacing the deleted visit and its two incident edges by $sx$ and using the chosen paths at the remaining visits yields a cycle containing $M$ and all the fixed edges. The attachment $sx$ is not restricted, and each other attachment joins the same port to the same block as before. This contradicts the choice of $C$ and proves~\eqref{minrestricted}.
+
+Let $T$ be a linear forest containing all the fixed edges. We write $T_F$ for the subgraph of $T$ induced by $V(T)\cap V(F)$ and call $T_F$ the \emph{restriction} of $T$ to $F$. A vertex $v\in V(T)$ has $2-d_T(v)$ \emph{free positions}. Thus, an isolated vertex has two free positions. A port is \emph{unused} if its only incident edge in $T$ is its fixed edge. For a family $\mathcal B$ of blocks, let $p_{\mathcal B}=\sum_{B\in\mathcal B}p_M(B)$. The following lemma enables us to eliminate free positions in blocks $B$ with $\pi(B)\ge\sigma$.
+
+\begin{lem}\label{release}
+Let $T$ be a linear forest containing $M$ and all the fixed edges with $c(T_F)<r$. Suppose that $T$ satisfies the following conditions.\\
+\textup{(i)} If an attachment at a block $B$ is restricted, then its port has an attachment at $B$ on $C$.\\
+\textup{(ii)} No visit has two restricted attachments.\\
+\textup{(iii)} If a block $B$ contains a free position of $T$, then $\pi(B)\ge\sigma$.
+
+\noindent Then there exists a linear forest containing $M$ and all the fixed edges satisfying \textup{(i)} and \textup{(ii)} with all its endvertices at ports.
+\end{lem}
+\begin{argument}
+Among all linear forests satisfying the hypotheses, choose $T$ with as few free positions in $F$ as possible. If there is no such position, the result follows. Otherwise, subject to this choice, choose $T$ and a free position at $x\in V(F)$ so that the path of $T$ containing $x$ has as few attachments as possible. Let $B_x$ denote the block containing $x$. We shall change the attachments at ports complete to $B_x$ to obtain a contradiction to~\eqref{target}.
+
+Let $U$ be the set of unused ports of $T$ and let $k=c(T_F)$. The $k$ paths of $T_F$ have $2k$ end positions, at least one of which is free in $T$. Thus, $T$ has at most $2k-1$ attachments, and hence
+\[
+ |U|\ge 2r-2k+1\ge3.
+\]
+If a port $s\in U$ complete to $B_x$ lies on a path distinct from the path containing $x$, then adding $xs$ decreases the number of free positions in $F$ and preserves \textup{(i)}--\textup{(iii)}, a contradiction. Since at most one unused port is on the path containing $x$, at most one port of $U$ is complete to $B_x$. Let $A$ be the set of ports outside $U$ complete to $B_x$. Then $|A|\ge\pi(B_x)-1$.
+
+Let $\mathcal V$ be the family of blocks $B$ such that at most one port of $U$ is complete to $B$. In particular, $B_x\in\mathcal V$. If two members of $\mathcal V$ are adjacent, then every port of $U$ is complete to at least one of them, contrary to $|U|\ge3$. Thus, the members of $\mathcal V$ are pairwise anticomplete.
+
+For each $s\in A$, start with $T$ and delete the attachment at $s$. We call the new free position in $F$ the \emph{moving end}. Our aim is to eliminate the moving end or to move it to a block outside $\mathcal V$ while keeping $s$ unused. We distinguish it from the original free positions, even if two positions belong to the same vertex. When a visit is replaced by another path in the same block, we keep track of the original free positions. In particular, we still denote by $x$ the vertex at the chosen position in $B_x$ as long as it remains free.
+
+Suppose that the moving end is at $u$ in a block $B\in\mathcal V$. We allow the following three operations.
+
+\noindent\textup{(a)} Let $v$ be a neighbor of $u$ in another block. If $v$ does not lie on any path, add $v$ and $uv$. The moving end is now at $v$. If $v$ is a free endvertex of another path, then add $uv$ to join the two paths. In this case both free positions are eliminated.
+
+\noindent\textup{(b)} We use the rotation of a linear forest described in Section~2.2 of Chen, Folz and Shan~\cite{CFS}. Let $v$ be a neighbor of $u$ in another block such that $v$ lies on a path and $uv$ is not an edge of the current forest. If $v$ is an endvertex of another path, use \textup{(a)}. Otherwise, make a \emph{rotation} at $v$ by replacing an edge $vw$ of the forest by $uv$. If $u$ and $v$ lie on the same path, take $w$ to be the neighbor of $v$ toward $u$. If they lie on distinct paths, either edge at $v$ may be chosen, subject to the condition below. If $vw$ is an attachment, its port becomes unused and the moving end is eliminated. Otherwise, $w$ becomes the moving end. Any original free position at $v$ is preserved.
+
+\noindent\textup{(c)} Suppose that the number of visits to $B$ exceeds $p_M(B)$. Delete the visit containing $u$ and replace the remaining visits to $B$ by vertex-disjoint paths covering $M\cap B$. If the deleted visit is an entire component of the forest, then both its free positions are eliminated. Otherwise, it has exactly one outside neighbor. If this neighbor is a port, then the moving end is eliminated. If it is a vertex of $F$, then it becomes the moving end and belongs to a block outside $\mathcal V$, since the members of $\mathcal V$ are pairwise anticomplete.
+
+We verify that the replacement in \textup{(c)} preserves the required attachments. If there is no remaining restricted attachment at $B$, start with any family of $p_M(B)$ paths covering $M\cap B$. Otherwise, by \textup{(i)} and~\eqref{minrestricted}, the visits to $B$ on $C$ form such a family. For each remaining restricted attachment, use the path incident with its port on $C$ at the corresponding visit. These paths are distinct by Lemma~\ref{modules}~\textup{(ii)}. If more paths are needed, split paths without losing the prescribed endvertices or add unused vertices of $B$ as one-vertex paths. This is possible since the required number of paths is at most $|B|$. All other outside neighbors at the remaining visits are complete to $B$.
+
+These operations preserve the linear forest and \textup{(i)} and \textup{(ii)}. No operation joins two visits to the same block, and in \textup{(c)} the remaining visits retain their outside neighbors. Moreover, the number of paths in the restriction to $F$ does not increase. In \textup{(a)} we extend a path or join two paths. In \textup{(b)} we add one edge of $F$ and delete at most one. In \textup{(c)} we shorten or delete a path and preserve the connections at the other visits.
+
+We impose one further condition. Once $x$ and $s$ are on distinct paths, they must remain on distinct paths unless an original free position in $F$ is eliminated. To see that this condition still allows a rotation at every eligible vertex $v$, we need only consider a rotation between two paths, one containing $x$ and the other containing $s$. If $v$ has degree two, then delete the edge at $v$ in the direction of whichever of $x$ and $s$ lies on its path. Adding $uv$ now leaves $x$ and $s$ on distinct paths. If $v$ is an endvertex of the other path, use \textup{(a)}. Neither extending a path nor replacing the visits in \textup{(c)} joins two paths.
+
+\begin{claim}\label{cl:release}
+For each $s\in A$, the moving end cannot be eliminated by the above operations and always belongs to a block in $\mathcal V$.
+\end{claim}
+\begin{proof}
+Suppose to the contrary that the moving end is eliminated or reaches a block outside $\mathcal V$. If an original free position in $F$ is eliminated, then so is the moving end. All remaining free positions in $F$ lie in their original blocks. Hence the resulting forest satisfies \textup{(i)}--\textup{(iii)} and has fewer free positions in $F$ than $T$, a contradiction.
+
+Suppose that all the original free positions in $F$ are retained. If $x$ and $s$ lie on distinct paths, add $xs$. If the moving end remains, then its block is outside $\mathcal V$, so at least two ports of $U$ are complete to this block. All ports in $U$ are still unused. At most one of them is on the path containing the moving end. Joining the moving end to one of the others gives a forest with fewer free positions in $F$ than $T$, a contradiction. The same contradiction follows immediately if the moving end has already been eliminated.
+
+Thus, $x$ and $s$ lie on the same path. By the additional condition on the rotations, they have been on the same path since the attachment at $s$ was deleted. Immediately after this deletion the $(x,s)$-path was a subpath of the original path containing $x$ and had strictly fewer attachments. The moving end was on a different path. A rotation at an internal vertex of the $(x,s)$-path would separate $x$ and $s$, and a replacement in \textup{(c)} preserves the number of attachments on this path. If the moving end remains, join it to an unused port of $U$ on a different path as above. Neither endvertex of the $(x,s)$-path belongs to $U$, so this path is unchanged. The resulting forest has the same number of free positions in $F$ as $T$, but its path containing $x$ has fewer attachments. This contradicts the choice of $T$ and $x$.
+\end{proof}
+
+Let $\mathcal Y$ be the family of all blocks in which the moving end can occur as $s$ ranges over $A$ and the sequence of operations varies. We include the block containing the moving end immediately after each initial deletion. By Claim~\ref{cl:release}, $\mathcal Y\subseteq\mathcal V$. Let
+\[
+ Y=\bigcup_{B\in\mathcal Y}B,\qquad X_Y=N_F(Y).
+\]
+In order to estimate $\varphi(F-X_Y)$, we count the end positions of the visits to the members of $\mathcal Y$ in the original forest $T$.
+
+\begin{claim}\label{cl:pivot}
+For each $B\in\mathcal Y$, the number of visits to $B$ in $T$ is $p_M(B)$. Moreover, every vertex of $X_Y$ has a neighbor in $Y$ in $T$.
+\end{claim}
+\begin{proof}
+By Claim~\ref{cl:release}, neither \textup{(a)} nor \textup{(c)} is possible, since either operation eliminates the moving end or moves it to a block outside $\mathcal V$. Each rotation is at a vertex outside $Y$ and replaces an edge from this vertex to $Y$ by another such edge. Thus, the subpaths in the blocks of $\mathcal Y$ are unchanged. If a block $B\in\mathcal Y$ has more than $p_M(B)$ visits in $T$, then \textup{(c)} is possible when the moving end reaches $B$, a contradiction.
+
+Let $v\in X_Y$. Choose a sequence of rotations such that the moving end reaches a block $B\in\mathcal Y$ to which $v$ is complete. The initial deletion does not affect $v$, and $v$ cannot be the moving end. If an edge incident with $v$ has been changed, then the first such change is a rotation at $v$. The edge deleted at that rotation joins $v$ to a vertex of $Y$ and belongs to $T$. Otherwise, $v$ lies on a path, since \textup{(a)} is impossible. If $v$ is already joined to the moving end on this path, then the required edge belongs to $T$. If not, a rotation at $v$ deletes an edge of $T$ joining $v$ to $Y$.
+\end{proof}
+
+Each port of $A$ has an attachment at a member of $\mathcal Y$ in $T$, by the definition of $\mathcal Y$. These $|A|$ attachments and the $|X_Y|$ edges given by Claim~\ref{cl:pivot} occupy distinct end positions at visits to members of $\mathcal Y$. By the same claim, there are $2p_{\mathcal Y}$ such positions. Hence
+\[
+ 2p_{\mathcal Y}\ge |X_Y|+|A|.
+\]
+If $B_x\in\mathcal Y$, then the free position at $x$ gives one more position, and hence $2p_{\mathcal Y}\ge |X_Y|+|A|+1$. If $B_x\notin\mathcal Y$, then $B_x$ is anticomplete to $Y$, since $B_x\in\mathcal V$. In this case $F-X_Y$ has a component meeting $B_x$ and disjoint from $Y$, which contributes at least two to $\varphi(F-X_Y)$.
+
+For each $B\in\mathcal Y$, the graph $F[B]$ is a component of $F-X_Y$. By Lemma~\ref{paths}, $\varphi(F[B])\ge2p(F[B])\ge2p_M(B)$. Thus, in either case, by~\eqref{cost} and \textup{(iii)}, we obtain
+\[
+ \varphi(F)\ge\varphi(F-X_Y)-|X_Y|
+ \ge |A|+1\ge\pi(B_x)\ge\sigma,
+\]
+contrary to~\eqref{target}.
+\end{argument}
+
+In view of Lemma~\ref{release}, we need to construct a linear forest $T$ with $c(T_F)<r$ and no free position in a block $B$ with $\pi(B)<\sigma$.
+
+\Needspace*{7\baselineskip}
+\begin{lem}\label{forest}
+There exists a linear forest containing $M$ and all the fixed edges such that all its endvertices are ports and the following two conditions hold.\\
+\textup{(i)} If an attachment at a block $B$ is restricted, then its port has an attachment at $B$ on $C$.\\
+\textup{(ii)} No visit has two restricted attachments.
+\end{lem}
+\begin{argument}
+A block $B$ is called a \emph{low block} if $\pi(B)<\sigma$. Since $2\sigma=2r+q$, any two distinct low blocks are anticomplete by~\eqref{ports}. We first select a family of low blocks and prescribe the outside neighbors of the visits to these blocks. We then extend a path cover of an induced subgraph of $F$ to a linear forest satisfying the hypotheses of Lemma~\ref{release}.
+
+Let $\mathcal B$ be a family of low blocks, each meeting $M$. To compare the number of end positions of their visits with the number of available neighbors in $F$, let
+\[
+ \rho(\mathcal B)=2p_{\mathcal B}-
+ \biggl|N_F\biggl(\bigcup_{B\in\mathcal B}B\biggr)\biggr|.
+\]
+Choose such a family $\mathcal Z$, possibly empty, with $\rho(\mathcal Z)$ as large as possible and, subject to this, with $|\mathcal Z|$ as small as possible. Let
+\[
+ Z=\bigcup_{B\in\mathcal Z}B,\qquad X=N_F(Z),\qquad R=F-(Z\cup X).
+\]
+Write $x=|X|$ and $\theta=\rho(\mathcal Z)=2p_{\mathcal Z}-x$. Since distinct blocks are complete or anticomplete to each other, both $X$ and $V(R)$ are unions of blocks. No block contained in $X$ is low. By the choice of $\mathcal Z$,
+\begin{equation}\label{removal}
+ \rho(\mathcal Z\setminus\mathcal A)\le\theta\qquad(\mathcal A\subseteq\mathcal Z).
+\end{equation}
+
+We first show that it suffices to exclude free positions in $Z$.
+
+\begin{claim}\label{cl:reduce}
+It suffices to find a linear forest $T$ containing $M$ and all the fixed edges such that $T$ satisfies \textup{(i)} and \textup{(ii)}, $c(T_F)<r$, every attachment is at $Z$ and no free position lies in $Z$.
+\end{claim}
+\begin{proof}
+Suppose that such a forest exists. Keep all attachments, all vertices outside $R$ and all edges with both endvertices outside $R$ unchanged. Among the resulting linear forests containing $M$ with no increase in $c(T_F)$, choose $T$ so that the number $z_R$ of free positions in low blocks of $R$ is as small as possible. Since $Z$ is anticomplete to $R$, no free position lies in $Z$.
+
+Suppose that $z_R>0$. Starting at any one of these free positions, we apply the rotations in the proof of Lemma~\ref{release}, with the vertex of rotation in a different block of $R$. To decide which edge to delete, we consider the paths of the entire forest. Since distinct low blocks are anticomplete, a neighbor in a different block of $R$ does not belong to a low block. Thus, an unused neighbor would allow us to extend the path, and a free endvertex on a different path would allow us to join the two paths. Either operation decreases $z_R$, a contradiction. Similarly, each rotation must give a new free position in a low block of $R$. In particular, the new free position cannot lie in $X$.
+
+Let $\mathcal B$ be the family of low blocks in which a free position can be obtained in this way, including the blocks containing the original $z_R$ free positions. Let $Y=\bigcup_{B\in\mathcal B}B$. The rotations leave the visits to these blocks unchanged. For each $B\in\mathcal B$, there are exactly $p_M(B)$ visits to $B$ in $T$. Otherwise, upon obtaining a free position in $B$, we may delete the visit containing it and cover $M\cap B$ by the remaining visits as in \textup{(c)} in the proof of Lemma~\ref{release}. Since no attachment is at $R$, we either delete an entire path or obtain a free position in $X$ or in a neighboring block of $R$. This decreases $z_R$, a contradiction. In particular, every member of $\mathcal B$ meets $M$.
+
+Every vertex $v\in N_R(Y)$ has a neighbor in $Y$ in $T$. Indeed, consider a sequence of rotations giving a free position in a block of $\mathcal B$ adjacent to $v$. The first change at $v$, if any, deletes an edge of $T$ joining $v$ to $Y$. If no such change has occurred, then $v$ is on a path and either is already joined to the free endvertex or can be used for the next rotation. Counting these edges and the $z_R$ free positions at the visits to the members of $\mathcal B$, we have
+\[
+ |N_R(Y)|+z_R\le 2p_{\mathcal B}.
+\]
+Since $N_F(Z)=X$ and $N_F(Y)\setminus V(R)\subseteq X$, we have $N_F(Z\cup Y)=X\cup N_R(Y)$. By the choice of $\mathcal Z$,
+\[
+ \theta\ge\rho(\mathcal Z\cup\mathcal B)
+   =\theta+2p_{\mathcal B}-|N_R(Y)|\ge\theta+z_R.
+\]
+This contradicts $z_R>0$. Thus, $z_R=0$. Every block containing a free position in $F$ now satisfies \textup{(iii)} of Lemma~\ref{release}. Applying that lemma completes the proof of the claim.
+\end{proof}
+
+We next show that we may assume $\theta\ge q$ and $\theta>0$. Choose a minimum number of vertex-disjoint paths in $F$ covering $M$ and, subject to this, minimize the number $z_0$ of free positions in low blocks. By Lemma~\ref{paths} and~\eqref{target}, the number of paths is at most $p(F)\le\varphi(F)/2<r$. Applying the rotation argument in the proof of Claim~\ref{cl:reduce} to $F$ in place of $R$, with no attachments, we obtain a family $\mathcal B_0$ of low blocks, each meeting $M$, such that, for $Y_0=\bigcup_{B\in\mathcal B_0}B$,
+\[
+ |N_F(Y_0)|+z_0\le 2p_{\mathcal B_0},\qquad
+ z_0\le\rho(\mathcal B_0)\le\theta.
+\]
+Add the $r$ fixed edges as separate paths. If $z_0=0$, then Lemma~\ref{release} applies. If $0<z_0<q$, then join the $z_0$ free positions successively to distinct universal ports. At each choice at least two universal ports are unused, and at most one lies on the path containing the chosen position. Thus, these edges can be added without creating a cycle. Lemma~\ref{release} again applies. Hence we may assume that $\theta\ge z_0\ge q$ and $z_0>0$.
+
+For each $B\in\mathcal Z$, let $p_B=p_M(B)$. Since each $F[B]$ is a component of $F-X$, by Lemma~\ref{paths},~\eqref{cost} and~\eqref{target}, we have
+\begin{equation}\label{Zcut}
+\sigma>\varphi(F)\ge\sum_{B\in\mathcal Z}\varphi(F[B])-x\ge 2p_{\mathcal Z}-x=\theta.
+\end{equation}
+
+To prescribe the outside neighbors of visits to $Z$, consider a linear forest on the ports, the vertices of $X$ and a subset of $Z$ containing $M\cap Z$. The forest contains all the fixed edges, and its restriction to $Z$ consists of paths in the blocks of $\mathcal Z$. Both end positions of each visit to a block $B\in\mathcal Z$ are joined to vertices of $X$ or to ports. At $B$ we use only universal ports and ports with an attachment at $B$ on $C$. Each visit has at most one attachment, and each block has at most two. There are no other edges. We call such a forest a \emph{pattern}.
+
+\begin{claim}\label{cl:pattern}
+There exists a pattern with the following properties.\\
+\textup{(a)} Each $B\in\mathcal Z$ has exactly $p_B$ visits, and every vertex of $X$ has positive degree.\\
+\textup{(b)} If $B\in\mathcal Z$ has one attachment, then at most one vertex of $N_F(B)$ has degree one in the pattern. If $B$ has two attachments, then no vertex of $N_F(B)$ has degree one in the pattern.
+\end{claim}
+\begin{proof}
+We first show how to reduce the number of visits to a block $B\in\mathcal Z$ whenever this number exceeds $p_B$. The same argument applies if the edges form a cycle together with isolated vertices. If at least $p_B$ visits have no attachment, retain $p_B$ of them and replace them by $p_B$ vertex-disjoint paths covering $M\cap B$. Each outside neighbor of a retained visit is complete to $B$. When deleting a visit we delete its two incident edges and retain its outside neighbors.
+
+Otherwise, since there are at most two attachments at $B$, there are exactly $p_B+1$ visits, two of which have attachments. Retain the $p_B-1$ visits without attachments and one visit with an attachment. If one of the two ports is complete to $B$, retain the attachment at this port and use any minimum family of paths covering $M\cap B$. If both attachments are restricted, then by~\eqref{minrestricted}, $c_B=p_B$. Use the $p_B$ visits to $B$ on $C$, assigning the path incident with the retained port on $C$ to the corresponding visit. In either case we obtain $p_B$ visits without increasing the number of attachments.
+
+We now show that a pattern exists. Retain all the fixed edges and all the edges of $C$ incident with vertices of $Z$, and add the remaining vertices of $X$ as isolated vertices. By Lemma~\ref{modules}, each visit has at most one attachment and each block has at most two attachments. If at least one edge of $C$ is omitted, then we have a pattern. Otherwise, all $2r$ attachments on $C$ are at $Z$. Hence $p_{\mathcal Z}\ge|\mathcal Z|\ge r$.
+
+If a vertex $v\in X$ is isolated, choose a block $B\in\mathcal Z$ with $v\in N_F(B)$. Replacing an outside edge of a visit to $B$ by an edge from the same endvertex to $v$ breaks the cycle and gives a pattern. If some block $B$ has more than $p_B$ visits, the preceding reduction also breaks the cycle. Thus, we may assume that every vertex of $X$ lies on $C$ and there are exactly $p_{\mathcal Z}$ visits. Since each vertex of $X$ lies between two visits, we have $2p_{\mathcal Z}=2x+2r$. By~\eqref{Zcut},
+\[
+ \sigma>2p_{\mathcal Z}-x=p_{\mathcal Z}+r\ge2r,
+\]
+contrary to~\eqref{target}.
+
+Among all patterns, choose one with as few attachments as possible. Subject to this, minimize the number of visits and then maximize the number of nonisolated vertices in $X$. By the preceding reduction, each $B\in\mathcal Z$ has exactly $p_B$ visits.
+
+Suppose that $x_0\in X$ is isolated. For any isolated vertex $v\in X$ and any $B\in\mathcal Z$ with $v\in N_F(B)$, both end positions of every visit to $B$ are joined to vertices of $X$ of degree one. Indeed, replacing an attachment by an edge to $v$ decreases the number of attachments. Replacing an edge to a vertex of degree two in $X$ by an edge to $v$ increases the number of nonisolated vertices in $X$. Both contradict our choice. If $uy$ is an edge with $u\in B$ and $y\in X$ of degree one, replacing $uy$ by $uv$ makes $y$ isolated and preserves all three extremal conditions. We may repeat this operation with $y$ in place of $v$.
+
+Let $I_0$ consist of $x_0$ and all vertices that can be made isolated by a sequence of these operations starting with $x_0$. Let $\mathcal A=\{B\in\mathcal Z:N_F(B)\cap I_0\ne\emptyset\}$. For each $B\in\mathcal A$, consider the first time in such a sequence that the isolated vertex belongs to $N_F(B)$. No edge incident with $B$ has yet been changed. Thus, each of the $2p_B$ end positions at $B$ was originally joined to a vertex of $X$ that can be made isolated by the next operation. Each such vertex had degree one in the original pattern, since a vertex of degree two never loses an edge during these operations.
+
+Consequently, $I_0$ contains $x_0$ and at least $2p_{\mathcal A}$ distinct vertices of $X$ of degree one in the original pattern. On the other hand, no vertex of $I_0$ has a neighbor in a block of $\mathcal Z\setminus\mathcal A$. Thus,
+\[
+ \rho(\mathcal Z\setminus\mathcal A)
+ \ge 2(p_{\mathcal Z}-p_{\mathcal A})-(x-|I_0|)
+ =\theta-2p_{\mathcal A}+|I_0|.
+\]
+By~\eqref{removal}, we have
+\[
+ 1+2p_{\mathcal A}\le |I_0|\le 2p_{\mathcal A},
+\]
+a contradiction. This proves \textup{(a)}.
+
+To prove \textup{(b)}, let $w\in N_F(B)$ have degree one in the pattern, where $B\in\mathcal Z$. Orient the path containing $w$ from $w$. Every attachment at $B$ lies on this path and is directed from $B$ to a port. Otherwise, replacing it by an edge from its endvertex in $B$ to $w$ decreases the number of attachments. If $B$ has an attachment, a second vertex of degree one in $N_F(B)$ would have to be the other endvertex of this path, giving the opposite direction for the same attachment.
+
+Suppose that $B$ has two attachments. Write the path containing $w$ in the form
+\[
+ w\cdots y\,s\cdots z\,v\cdots s'\cdots,
+\]
+where $ys$ is the first attachment and $v$ is the initial vertex of the visit ending immediately before the second port $s'$. Since each visit has at most one attachment, the predecessor $z$ of $v$ belongs to $X$. Both $z$ and $w$ are complete to $B$. Deleting $ys,zv$ and adding $yz,wv$ gives a path starting at $s$, following the original path to $z$, traversing the subpath from $y$ to $w$ in reverse order and continuing from $v$ to the original terminal vertex. This decreases the number of attachments, a contradiction.
+\end{proof}
+
+Fix a pattern as in Claim~\ref{cl:pattern}. For $i=1,2$, let $X_i$ consist of the vertices of $X$ of degree $i$. Let $u=|X_2|$ and let $b$ be the number of attachments in the pattern. Counting the edges between $X$ and $Z$, we have
+\[
+ 2p_{\mathcal Z}-b=|X_1|+2|X_2|=x+u.
+\]
+Since each visit has at most one attachment, it follows that
+\begin{equation}\label{protected}
+ b=\theta-u\le\min\{p_{\mathcal Z},\theta\}.
+\end{equation}
+
+The pattern need not cover $M\setminus Z$, and its restriction to $F$ may have at least $r$ paths. We next show that in reducing the number of paths we need only cover $M\cap Z$.
+
+\begin{claim}\label{cl:extend}
+In Claim~\ref{cl:reduce}, it suffices to require that $T$ contain $M\cap Z$ instead of $M$.
+\end{claim}
+\begin{proof}
+Let $T$ be a forest as in Claim~\ref{cl:reduce} with this weaker condition. Temporarily join every port to every vertex of $V(F)\setminus Z$. Keep each universal port complete to $F$. For a nonuniversal port $s$ with an attachment at a block $B\in\mathcal Z$ in $T$, retain its original neighbors in $B$ and delete all its edges to $Z\setminus B$. Delete the edges from all other nonuniversal ports to $Z$.
+
+Since the blocks of $\mathcal Z$ are pairwise anticomplete, each component induced by the nonneighbors of a port $s$ in $F$ is either a whole block $B\in\mathcal Z$ or a component of $F[B]-N_F(s)$ for the original neighborhood of $s$. In the latter case its vertex set is a module of $F[B]$ and hence of $F$. Thus, the modified neighborhoods satisfy the module condition.
+
+Let $k=c(T_F)$ and let $j$ be the number of attachments in $T$. There are $2k-j$ free positions in $F$, all outside $Z$, and $2r-j$ unused ports. Since $k<r$, we may join these positions successively to distinct unused ports. At each choice at least two unused ports remain, at most one of which lies on the path containing the chosen position.
+
+In the modified graph, choose a linear forest $T'$ of maximum order containing $M\cap Z$ and all the fixed edges with all its endvertices at ports. Suppose that $v\in V(F)\setminus Z$ is not in $T'$. If $T'$ has two or more components, we can join two of them through $v$, a contradiction. Thus, $T'$ is a path and $T'_F$ consists of $r-1$ paths.
+
+Add a temporary edge joining the two endvertices of $T'$ and denote the resulting cycle by $C'$. Let $H_0$ be the component of $F-V(T')$ containing $v$, and let $X_H=N_F(V(H_0))$. Since every port is adjacent to $v$, no two vertices of $X_H$ are consecutive on $C'$ and no edge of $C'$ joins a port to a vertex of $X_H$. Otherwise, replacing such an edge by a path through $H_0$ and deleting the temporary edge gives a path contradicting the maximality of $|V(T')|$.
+
+Let $J$ be a component of $F-X_H$ distinct from $H_0$. Each vertex of $X_H$ has a neighbor in $H_0$ with no neighbor in $J$. A solution for $J$ with $r_J\ge2$ gives, upon replacing the new fixed edges, a path containing $V(C')$, all the original fixed edges and the temporary edge. Each endvertex is in $X_H$ or is a port. Joining the endvertices through $H_0$ and deleting the temporary edge again contradicts the choice of $T'$. Hence~\eqref{smaller} holds for $J$.
+
+Each vertex of $X_H$ splits a path of $T'_F$ into two nonempty paths. Moreover, each of the original $q$ universal ports, except possibly the two endvertices of $T'$, is joined on $C'$ to a vertex of $F-X_H$. Thus,
+\[
+\sum_{J\ne H_0}r_J=r-1+|X_H|\qquad\text{and}\qquad
+ \sum_{J\ne H_0}q_J\ge q-2.
+\]
+where the sums are taken over the components of $F-X_H$ distinct from $H_0$. By~\eqref{cost} and~\eqref{smaller}, we have
+\[
+ \varphi(F)\ge 2+\sum_{J\ne H_0}\varphi(J)-|X_H|
+ \ge 2+r-1+\frac{q-2}{2}=\sigma,
+\]
+contrary to~\eqref{target}.
+
+It follows that $T'$ contains $M$. Delete all its attachments outside $Z$ and restore the original neighborhoods of the ports. Every remaining restricted attachment joins a port to a block to which it was joined in $T$. In particular, \textup{(i)} holds. No free position lies in $Z$. Since all endvertices of $T'$ are ports, $c(T'_F)=r-c(T')<r$, and deleting attachments does not change $T'_F$.
+
+It remains to verify that we may satisfy \textup{(ii)}. Suppose that a visit to a block $B\in\mathcal Z$ has two restricted attachments. By Lemma~\ref{modules}, the corresponding two ports give the only attachments at $B$ on $C$, and they occur at distinct visits. By~\eqref{minrestricted}, $p_M(B)=c_B\ge2$. Hence the present forest has another visit to $B$.
+
+If the two visits lie on distinct paths, interchange one outside neighbor of the first visit with one outside neighbor of the second. If they lie on the same path, orient the path and delete the edge entering the earlier visit and the edge leaving the later one. Reverse the subpath between the two deleted edges and join its endvertices to the two outside neighbors in the opposite order. In either case the two restricted attachments are now at distinct visits.
+
+Use the $c_B$ visits to $B$ on $C$, keeping the two prescribed endvertices at the corresponding ports. If more visits are needed, split paths or add unused vertices of $B$ as one-vertex paths. Every other outside neighbor is complete to $B$. The number of paths in $F$ and the attachments at other blocks are unchanged. Repeating this argument gives a forest as in Claim~\ref{cl:reduce}.
+\end{proof}
+
+For each visit in the pattern, both end positions have prescribed neighbors in $X$ or at ports. If the prescription at a position is deleted, we call the position \emph{open}. The two ports of a fixed edge are called \emph{mates}. Let
+\[
+ a=\theta-q,\qquad a_0=r-\frac q2.
+\]
+Since $q\le\theta<\sigma$ by~\eqref{Zcut}, we have $0\le a<a_0$ and $\sigma+a_0=2r$.
+
+After deleting some prescriptions, we choose $W\subseteq X$ with $|W|\le a_0$ containing all vertices with two remaining prescriptions. We specify these choices below. Take a minimum path cover of $F-W$ and add all the fixed edges as separate paths. By Lemma~\ref{paths},~\eqref{cost} and~\eqref{target},
+\begin{equation}\label{pbound}
+ p(F-W)\le \frac{\varphi(F-W)}2
+ \le\frac{\varphi(F)+|W|}{2}<\frac{\sigma+a_0}{2}=r.
+\end{equation}
+For each $B\in\mathcal Z$, the path cover has at least $p_B$ visits to $B$, since $W\cap Z=\emptyset$. Identify the $p_B$ visits of the pattern with distinct visits of the cover, matching the two end positions of each pair of visits in either order. The remaining visits to $B$ are called \emph{extra visits}.
+
+As long as at least $p_B$ visits remain, we may cover $M\cap B$ by the $p_B$ paths of the pattern. For the extra visits, split paths or add unused vertices of $B$ as one-vertex paths, preserving the endvertices at restricted attachments. All other outside neighbors are complete to $B$, so we may orient the paths to meet the prescriptions.
+
+We first add the retained attachments at free positions without creating a cycle, as verified below. We use a prescription in $X$ only at a free position. An open position need not be free, since the path cover may already give it a neighbor.
+
+\begin{claim}\label{cl:insert}
+After adding the retained attachments, we may assume that every free position in $Z$ is open, without deleting any retained attachment or any vertex of $M\cap Z$ and without increasing the number of paths in the restriction to $F$.
+\end{claim}
+\begin{proof}
+We call an edge at an end position of a visit a \emph{fixed incidence} if we require that the position retain its outside neighbor. Initially, only the retained attachments are fixed incidences. We use the vertices of $W$ only at their prescribed positions.
+
+If an extra visit has a free position, delete this visit and cover the required vertices of its block by the remaining visits as described above. This shortens or removes a path in $F$ and does not delete a fixed incidence. Thus, we may consider a visit $U$ with a free position whose prescribed neighbor is $y\in X$. We distinguish the following three cases.
+
+\noindent\textup{(a)} Suppose that $y$ is adjacent to the other end of $U$ along the path. This incidence is not fixed, since otherwise both end positions of the corresponding visit in the pattern would be joined to $y$. Interchange the two end positions of $U$ in the identification and fix the existing incidence.
+
+\noindent\textup{(b)} Suppose that \textup{(a)} does not hold and $y\notin W$. Since $y$ has only one remaining prescription, no incidence at $y$ is fixed. If $y$ lies on the path containing $U$, delete the edge at $y$ in the direction of $U$. If $y$ lies on another path and has degree two, delete either edge incident with $y$. In all other cases we need not delete any edge. Now $y$ and $U$ lie on different paths. Join the free end of $U$ to $y$ and fix this incidence.
+
+\noindent\textup{(c)} Suppose that \textup{(a)} does not hold and $y\in W$. If $y$ is unused, add it. Otherwise, $y$ is an endvertex with one fixed incidence. Join the free end of $U$ to $y$ and fix the new incidence. If a cycle is formed, delete an edge on it which is neither a fixed edge nor a fixed incidence and lies outside the visits to the blocks of $\mathcal Z$.
+
+Such an edge exists in \textup{(c)}. In fact, if the cycle contains an extra visit, we may delete either of its outside edges. Otherwise, if no such edge exists, contract each visit on the cycle to a vertex. The resulting cycle consists of fixed edges and fixed incidences, and distinct visits correspond to distinct visits of the pattern. This gives a cycle in the pattern, a contradiction.
+
+All edges deleted in \textup{(b)} and \textup{(c)} belong to $F$, since every attachment is fixed. Adding a new vertex of $W$ also adds an edge of $F$. Joining two vertices already present requires at most one deletion. Hence the number of paths in the restriction to $F$ does not increase. Each operation removes an extra visit or fixes a new incidence, so the procedure terminates with all free positions in $Z$ open.
+\end{proof}
+
+If no position is open, then by Claim~\ref{cl:insert} none is free in $Z$, and the result follows from~\eqref{pbound} and Claim~\ref{cl:extend}. Otherwise, we leave the universal ports unused until after applying Claim~\ref{cl:insert}.
+
+If fewer than $q$ free positions remain in $Z$, join them successively to distinct universal ports. At each choice at least two ports are available and at most one closes a cycle. Suppose that exactly $q$ free positions remain and a universal port $s$ has a nonuniversal mate with no attachment. For each of the other $q-1$ universal ports, choose a free position in $Z$ on a different path. This is possible since at least two positions remain at each choice and at most one lies on the path containing the port. The fixed edge at $s$ is still a path by itself, so we may join $s$ to the last free position. In either case Claim~\ref{cl:extend} applies.
+
+We now choose $W$ and specify which of the $b$ attachments we retain. Suppose first that $b<q$. Delete the prescriptions at all the attachments. Let $d=a$ if some universal port has a nonuniversal mate, and let $d=a+1$ otherwise. In the latter case $q$ is even, so $a_0$ is an integer and $d\le a_0$. By~\eqref{protected}, $u=\theta-b\ge a+1$. Choose $W\subseteq X_2$ with $|W|=d$. For each vertex of $X_2\setminus W$, delete one of its two prescriptions. This leaves $b+u-d=q+a-d$ open positions. Thus, there are $q$ open positions if some universal port has a nonuniversal mate and $q-1$ otherwise. Since no attachment is retained, the preceding argument applies.
+
+Suppose now that $b\ge q$. Let $v=b-q$, so $u+v=a$ by~\eqref{protected}. We take $W=X_2\cup Y$ for some $Y\subseteq X_1$. By Claim~\ref{cl:pattern}~\textup{(b)}, if a block $B$ has an attachment, then $|N_F(B)\setminus X_2|\le1$. If it has two, then $N_F(B)\subseteq X_2$. In a path cover of $F-W$ each visit to such a block has a free end position, since its two ends cannot both be joined to the same vertex. If $N_F(B)\subseteq W$, each visit is a path by itself.
+
+Thus, we may add all the retained attachments if at most one is at a block with an outside neighbor in $F-W$. Indeed, these attachments correspond to distinct visits, each with a free end position. A cycle through a fixed edge would require at least two attachments at visits which are not paths by themselves.
+
+If $q=0$, retain all $v=b$ attachments and let $Y$ consist of the vertices of $X_1$ adjacent to their blocks. Then $|W|\le u+v=a$, and there is no open position. Suppose that $q>0$ and at least $v+1$ attachments are at nonuniversal ports. Retain exactly $v+1$ of these attachments and delete the prescriptions at all the other attachments. Let $Y$ consist of the vertices of $X_1$ adjacent to the blocks of any $v$ retained attachments. Again $|W|\le a$. At most one retained attachment is at a block with an outside neighbor in $F-W$, and there are only $q-1$ open positions. This proves the result in both cases.
+
+It remains to consider the case where $q>0$ and all $q$ universal ports have attachments in the pattern. If none of the blocks at these attachments has a neighbor in $X_1$, retain all the attachments. Let $Y$ consist of the vertices of $X_1$ adjacent to the blocks of the $v$ nonuniversal attachments. Then $|W|\le a$, each visit with a retained attachment is a path by itself in the cover of $F-W$, and there is no open position.
+
+Thus, we may choose an attachment at a universal port whose block $B_*$ has a neighbor $y_*\in X_1$. Delete the prescriptions at the $q$ universal ports and retain the other $v$ attachments. If $v>0$, let $Y$ consist of $y_*$ and the vertices of $X_1$ adjacent to the blocks of any $v-1$ retained attachments. Then $|W|\le u+v=a$. If $v=0$ and $q$ is even, let $Y=\{y_*\}$. In this case $|W|=a+1\le a_0$, since $a_0$ is an integer. If $v=0$ and $q$ is odd, let $Y=\emptyset$. Some universal port then has a nonuniversal mate, and all nonuniversal ports are unused.
+
+In each case we may add the retained attachments and apply Claim~\ref{cl:insert}. It remains to consider the case where $y_*\in W$ and all $q$ open positions are free. Let $w$ be the vertex at the open position of the chosen visit to $B_*$. Since $y_*\in W\cap X_1$, it is unused or is an endvertex. If $y_*$ is unused or lies on another path, add $wy_*$, adding $y_*$ if necessary. This does not increase the number of paths in $F$ and leaves only $q-1$ free positions in $Z$.
+
+Finally, suppose that $y_*$ is the other endvertex of the path starting at $w$. Join the other $q-1$ free positions in $Z$ successively to distinct universal ports without creating a cycle. At each choice at least two universal ports are unused. The $(w,y_*)$-path is unchanged, since neither endvertex is a port and $y_*\notin Z$. Thus, $w$ can be joined to the last universal port. By~\eqref{pbound} and Claim~\ref{cl:extend}, the proof is complete.
+\end{argument}
+
+\section{Proof of Theorem~\ref{main}}\label{sec:join}
+
+We first complete the proof of Proposition~\ref{local}. Call a linear forest \emph{admissible} if it contains $M$ and all the fixed edges, has all its endvertices at ports and satisfies \textup{(i)} and \textup{(ii)} of Lemma~\ref{forest}. Such a forest exists by that lemma.
+
+Among all admissible linear forests, choose $T$ with as few components as possible. Let $g=c(T)$ and $W=V(T)\cap V(F)$. Since $T$ is not a solution, we have $g\ge2$. By adding $g-2$ edges, each joining two endvertices of distinct components, we obtain two paths
+\[
+ P=b_1\cdots b_2,\qquad Q=d_1\cdots d_2.
+\]
+where $b_1,b_2,d_1,d_2$ are four distinct ports. We call the $g-2$ added edges \emph{artificial edges}. Either $P$ or $Q$ may consist of a single fixed edge.
+
+We say that we can \emph{join} $P$ and $Q$ if we can obtain a single path with both endvertices at ports containing $M$, all the fixed edges and all the artificial edges, and satisfying \textup{(i)} and \textup{(ii)} of Lemma~\ref{forest}. This is impossible, since deleting the artificial edges would give an admissible linear forest with $g-1$ components.
+
+An edge of $T$ joining distinct blocks is called a \emph{cross edge}. Let $xu$ be a cross edge on $P$. By the property preceding~\eqref{ports}, each of $d_1,d_2$ is complete to at least one of the two blocks at $xu$. If $d_1$ is complete to the block of $x$ and $d_2$ to the block of $u$, then deleting $xu$ and adding $xd_1,ud_2$ joins $P$ and $Q$. The same holds with $d_1,d_2$ interchanged. Hence we may assume that both are complete to the block of $x$ and neither is complete to the block of $u$.
+
+Interchanging $b_1,b_2$ if necessary, let $P=b_1\cdots x\,u\cdots b_2$. If $b_1$ is complete to the block of $u$, then deleting $xu$ and adding $b_1u,xd_1$ joins $P$ and $Q$. Hence $b_1$ is complete to the block of $x$ and is not complete to the block of $u$. We \emph{mark} the block containing $u$. Apply this rule to each cross edge of $P$ and $Q$.
+
+Let $\mathcal K'$ consist of the marked blocks and the blocks containing both endvertices of an edge of $T$. Let $\mathcal K$ be obtained from $\mathcal K'$ by adding each block outside $\mathcal K'$ which meets $W$, is anticomplete to every member of $\mathcal K'$ and has at most one of $b_1,b_2,d_1,d_2$ complete to it. Let
+\[
+Y=W\setminus\bigcup_{K\in\mathcal K}K.
+\]
+The following lemma will enable us to compare the number of visits to the members of $\mathcal K$ on $C$ with that in $T$.
+\begin{lem}\label{ind}
+Any two distinct members of $\mathcal K$ are anticomplete.
+\end{lem}
+\begin{proof}
+At least three of $b_1,b_2,d_1,d_2$ are not complete to each marked block. If two marked blocks are adjacent, some port is complete to neither of them, a contradiction. If an edge of $P$ lies in a block $B$, then at least one of $d_1,d_2$ is not complete to $B$. Otherwise, we can insert $Q$ in place of this edge. The same holds with $P$ and $Q$ interchanged.
+
+Suppose that two adjacent blocks $B$ and $B'$ contain edges $xy$ and $uv$ of $T$, respectively. If the two edges lie on the same path, we may assume that $P=b_1\cdots x\,y\cdots u\,v\cdots b_2$.
+
+Each of $d_1,d_2$ is complete to at least one of $B,B'$, and neither block has both ports complete to it. By symmetry, $d_1$ is complete to $B$ and $d_2$ is complete to $B'$. Deleting $xy,uv$ and adding $xd_1,d_2u,yv$ joins $P$ and $Q$, a contradiction.
+
+If $xy$ and $uv$ lie on different paths, we may assume that $xy$ lies on $P$ and $uv$ lies on $Q$. Some endvertex of $P$ is not complete to $B'$ and hence is complete to $B$. Similarly, some endvertex of $Q$ is complete to $B'$. Denote these endvertices by $b_1$ and $d_1$, respectively, and write
+\[
+ P=b_1\cdots x\,y\cdots b_2,\qquad Q=d_1\cdots u\,v\cdots d_2.
+\]
+Deleting $xy,uv$ and adding $b_1y,d_1v,xu$ again joins $P$ and $Q$.
+
+It remains to consider a cross edge $xu$ of $P$ with $P=b_1\cdots x\,u\cdots b_2$, where the block of $u$ is marked at $xu$. Suppose that a block adjacent to the block of $u$ contains an edge $vw$ of $T$. Then $b_1,d_1,d_2$ are complete to the block containing $v,w$. Thus, $vw$ lies on $Q$, since otherwise we can insert $Q$ in place of $vw$. Let $Q=d_1\cdots v\,w\cdots d_2$. Deleting $xu,vw$ and adding $xd_2,d_1w,uv$ joins $P$ and $Q$, a contradiction. Hence the members of $\mathcal K'$ are pairwise anticomplete.
+
+By definition, each member of $\mathcal K\setminus\mathcal K'$ is anticomplete to every member of $\mathcal K'$. For any two members of $\mathcal K\setminus\mathcal K'$, at least two of $b_1,b_2,d_1,d_2$ are complete to neither block. Thus, these two blocks are also anticomplete.
+\end{proof}
+
+\begin{argument}[\normalfont\bfseries Completion of the proof of Proposition~\ref{local}]
+Every cross edge has an endvertex in a marked block, and each edge of $T$ within a block lies in a member of $\mathcal K$. Thus, $T$ has no edge with both endvertices in $Y$. By Lemma~\ref{ind}, the two outside neighbors of each visit to a member of $\mathcal K$ on $P$ or $Q$ are ports or vertices of $Y$.
+
+For $K\in\mathcal K$, let $a_K$ denote the number of attachments at $K$ on $C$. Recall that $c_K$ counts the visits to $K$ on $C$. Let $n_K$ and $j_K$ count the visits and attachments at $K$ in $T$, respectively. By Lemma~\ref{modules}, $a_K\le2$ and no segment is contained in $K$. Thus, different attachments at $K$ on $C$ occur at distinct visits, so $a_K\le c_K$.
+
+Deleting all the visits to the members of $\mathcal K$ from the $r$ segments of $C$ leaves $r+\sum_{K\in\mathcal K}(c_K-a_K)$ nonempty paths in $Y$. Indeed, two visits in the same segment are separated by a vertex of $Y$, and deleting a visit at an end of a segment does not increase the number of paths. On the other hand, $T_F$ consists of $r-g$ paths, since each component of $T$ has both endvertices at ports. Deleting a visit with $h$ incident ports changes the number of paths by $1-h$. If $h=2$, the whole path is deleted. Since the remaining paths in $T_F$ are single vertices and $M\subseteq W$, we have
+\[
+ r+\sum_{K\in\mathcal K}(c_K-a_K)\le |Y|
+   =r-g+\sum_{K\in\mathcal K}(n_K-j_K).
+\]
+Since $g\ge2$, it follows that
+\begin{equation}\label{visitsum}
+ \sum_{K\in\mathcal K}(n_K-j_K)>
+ \sum_{K\in\mathcal K}(c_K-a_K).
+\end{equation}
+
+We shall use~\eqref{visitsum} to choose ports successively, reserving a distinct visit on $P$ or $Q$ for each chosen port. The paths $P$ and $Q$ remain unchanged during the selection. We refer to $b_1,b_2,d_1,d_2$ as the four \emph{original endvertices}. For each chosen port $s$, we require the following conditions.\\
+\textup{(i)} On $C$, the port $s$ has an attachment at a block $K\in\mathcal K$, but in $T$ it has no attachment at $K$. The visit reserved for $s$ is a visit to $K$.\\
+\textup{(ii)} Each outside neighbor of the reserved visit is either a previously chosen port or a vertex of $Y$ to whose block all four original endvertices are complete.\\
+\textup{(iii)} If both outside neighbors of the reserved visit are ports, then neither original endvertex of the path containing this visit is complete to $K$.
+
+No reserved visit has a restricted attachment. In fact, if a previously chosen port is joined to $K$ at this visit, then by \textup{(i)} its attachment on $C$ is at a different block. By the admissibility of $T$, this port is complete to $K$.
+
+Regard each visit to $K\in\mathcal K$ as a position for a nonempty path in $F[K]$. We shall specify these paths after rearranging the outside edges. Suppose that a chosen port $s$ is an endvertex and both outside edges at its reserved visit are unchanged. Delete one of these edges and join $s$ to the visit on that side. If the visit is on the path from $s$, delete the edge nearer to $s$. This reverses an initial part of the path. Otherwise, either edge may be deleted, and the path from $s$ is joined to one of the two parts of another path. The number of paths is unchanged and the detached neighbor replaces $s$ as an endvertex. If this neighbor is a port, repeat the operation from it. We call such a sequence a \emph{transfer}.
+
+\begin{claim}\label{cl:transfer}
+Suppose that one or two distinct chosen ports are endvertices of paths and that all reserved visits and their outside edges are unchanged. Then we can make a transfer from each of these ports, using distinct reserved visits. Each transfer ends at a vertex of $Y$ to whose block all four original endvertices are complete.
+\end{claim}
+\begin{proof}
+Define a digraph on the chosen ports by drawing an arc from a chosen port $s$ to each previously chosen port adjacent to the visit reserved for $s$ along $P$ or $Q$. By \textup{(ii)}, every arc goes to an earlier choice. Thus, a transfer terminates at a vertex of $Y$ with the required property.
+
+Since each port has at most one edge to $F$ in $T$, its indegree is at most one. Each starting port has indegree zero, since an edge joining it to a reserved visit would still be present. Hence two transfers starting at distinct such ports cannot meet at a chosen port and therefore use distinct reserved visits. Changing an outside edge at one reserved visit leaves the outside edges at every other reserved visit unchanged.
+\end{proof}
+
+We use Claim~\ref{cl:transfer} in two situations. If two paths have as endvertices one chosen port and three original endvertices, make a transfer from the chosen port and join the new endvertex in $Y$ to an original endvertex of the other path. If three paths have as endvertices two chosen ports and the four original endvertices, make both transfers. If the new end positions in $Y$ are on the same path, join them to endvertices of the other two paths, one to each. This also applies if they coincide at an isolated vertex. If they lie on distinct paths, join them to the two endvertices of the third path.
+
+We now verify that the visits can be filled by vertex-disjoint paths covering the required vertices. Apart from transfers, we shall only split a visit at an edge, delete an unreserved visit to $K$ when $n_K>c_K$, or change an outside edge using a vertex complete to the corresponding block. At most one visit is split or deleted in each construction. For $K\in\mathcal K$, let $n'_K$ be the resulting number of visits to $K$. Then $n'_K\le |K|$, since a visit is split only at an edge. Each restricted attachment at $K$ prescribes a port which has an attachment at $K$ on $C$. These ports are distinct and occur at distinct visits, since no reserved visit originally has a restricted attachment and each is used at most once.
+
+If $n'_K\ge c_K$, use the $c_K$ visits to $K$ on $C$. They cover $M\cap K$, and the prescribed ports are joined to endvertices of distinct visits. Split paths, preserving the prescribed endvertices, or add unused vertices of $K$ as one-vertex paths until there are $n'_K$ paths. We may assign and orient these paths as required, since every other outside neighbor is complete to $K$.
+
+If $n'_K<c_K$, no visit to $K$ has been deleted. Hence $p_M(K)\le n_K\le n'_K<c_K$. By~\eqref{minrestricted}, every port having an attachment at $K$ on $C$ is complete to $K$. Thus, we may retain the paths of $T$ in $K$, splitting one if necessary. Consequently, all these rearrangements preserve $M$ and satisfy \textup{(i)} and \textup{(ii)} of Lemma~\ref{forest}.
+
+To apply~\eqref{visitsum} after some ports have been chosen, we need the following claim.
+
+\begin{claim}\label{cl:chosen}
+Every chosen port has an attachment in $T$ at a member of $\mathcal K$.
+\end{claim}
+\begin{proof}
+Suppose first that a chosen port $s$ is unused in $T$. If $s$ is an original endvertex, then by Claim~\ref{cl:transfer} we can join $P$ and $Q$, a contradiction. Otherwise, $s$ is incident with an artificial edge. Delete this edge to obtain three paths. Make a transfer from $s$ and join the new endvertex in $Y$ to an original endvertex of another path. We now have two paths containing all the fixed edges and $g-3$ artificial edges. Deleting the remaining artificial edges gives an admissible linear forest with $g-1$ components, a contradiction.
+
+Suppose next that $s$ is joined in $T$ to a vertex $x\in Y$. By symmetry, we may assume that $P=b_1\cdots s\,x\cdots b_2$. Let $B$ be the block containing $x$. Delete $sx$. If one of $d_1,d_2$ is complete to $B$, then join $x$ to this port. If $b_1$ is complete to $B$, then join $x$ to $b_1$ instead. In either case we obtain two paths with endvertices $s$ and three original endvertices. Since $x\in Y$, deleting $sx$ does not affect a reserved visit. By Claim~\ref{cl:transfer}, we can join the two paths, a contradiction.
+
+Thus, only $b_2$ can be complete to $B$. Since $x\in Y$, the block $B$ is adjacent to a member $K$ of $\mathcal K'$, by the definition of $\mathcal K$. Both $d_1$ and $d_2$ are complete to $K$. Hence $K$ is not marked and contains an edge of $T$. Such an edge lies on $Q$, since otherwise we can insert $Q$ in place of it on $P$. Write $Q=d_1\cdots u\,v\cdots d_2$, where $u,v\in K$. Delete $uv$ and add $d_1v,ux$.
+
+No cross edge is incident with $K$. Otherwise, it would mark $K$ or a block adjacent to $K$, whereas $K$ is unmarked and the members of $\mathcal K$ are pairwise anticomplete by Lemma~\ref{ind}. Thus, the visit containing $uv$ lies between two ports. Since $d_1,d_2$ are complete to $K$, this visit is unreserved by \textup{(iii)}. Splitting it at $uv$ leaves all reservations intact. We again have two paths with endvertices $s$ and three original endvertices, and Claim~\ref{cl:transfer} enables us to join them, a contradiction.
+\end{proof}
+
+For $K\in\mathcal K$, let $z_K$ count the chosen ports having an attachment at $K$ in $T$, and let $\ell_K$ count the reserved visits to $K$. By Claim~\ref{cl:chosen}, $\sum_{K\in\mathcal K}z_K=\sum_{K\in\mathcal K}\ell_K$, since each chosen port contributes once to each sum. By~\eqref{visitsum}, some $K\in\mathcal K$ satisfies
+\begin{equation}\label{morevisits}
+ n_K-j_K+z_K>c_K-a_K+\ell_K.
+\end{equation}
+At most $j_K-z_K$ visits to $K$ in $T$ have an unchosen port as an outside neighbor. By~\eqref{morevisits} and $c_K\ge a_K$, more than $\ell_K$ visits remain after excluding them. Thus, there exists an unreserved visit $U$ to $K$ whose two outside neighbors are chosen ports or vertices of $Y$.
+
+We show that $U$ satisfies \textup{(ii)} and \textup{(iii)}. By symmetry, suppose that $U$ lies on $P$. If both outside neighbors belong to $Y$, then the two outside edges of $U$ are cross edges at which $K$ is marked, since the blocks of these neighbors are not in $\mathcal K$. Applying the marking rule to these two edges in opposite directions, we see that none of the four original endvertices is complete to $K$. Hence all four are complete to the blocks of both outside neighbors.
+
+If exactly one outside neighbor belongs to $Y$, we may assume that
+\[
+P=b_1\cdots x\,U\,s\cdots b_2,\qquad x\in Y,
+\]
+where $s$ is a chosen port. By the marking rule at the edge from $x$ to $U$, only $b_2$ can be complete to $K$. If $b_2$ is complete to $K$, replace the edge from $U$ to $s$ by an edge from the same endvertex of $U$ to $b_2$. Since $U$ is unreserved, we may make a transfer from $s$ and join the two paths, a contradiction. Thus, all four original endvertices are complete to the block of $x$.
+
+If both outside neighbors are chosen ports and an original endvertex of $P$ is complete to $K$, replace the edge joining $U$ to the nearer of the two ports by an edge joining $U$ to this endvertex. A transfer from the detached port again enables us to join the paths. This proves \textup{(ii)} and \textup{(iii)}.
+
+If some unchosen port has an attachment at $K$ on $C$ but no attachment at $K$ in $T$, choose this port and reserve $U$ for it. Otherwise, since precisely $\ell_K$ of the $a_K$ ports with an attachment at $K$ on $C$ have been chosen, we have $j_K-z_K\ge a_K-\ell_K$. It follows from~\eqref{morevisits} that $n_K>c_K$.
+
+Delete $U$ from $P$. If both outside neighbors of $U$ lie in $Y$, insert $Q$ between them. If exactly one lies in $Y$, join it to an endvertex of $Q$ and make a transfer from the other outside neighbor to join the two remaining paths. If both are chosen ports, then we can join the three paths by two transfers. In each case we obtain an admissible linear forest with fewer than $g$ components after deleting the artificial edges, a contradiction.
+
+Starting with no chosen ports, we can therefore always choose another port and reserve a visit for it. This is impossible since there are only $2r$ ports. This completes the proof of Proposition~\ref{local}.
+\end{argument}
+We now apply Proposition~\ref{local} to obtain a vertex cut contradicting the $2$-toughness of $G$.
+
+\begin{proof}[\normalfont\bfseries Proof of Theorem~\ref{main}]
+Suppose to the contrary that $G$ is a $2$-tough $P_5$-free graph of order $n\ge3$ without a Hamilton cycle. By the $2$-toughness of $G$, it is connected and has no cut vertex. Thus, $G$ contains a cycle. Let $C$ be a longest cycle of $G$, let $H$ be a component of $G-V(C)$ and let $A_0=N_G(V(H))$. Then $A_0\ne\emptyset$. As observed before~\eqref{long}, no two vertices of $A_0$ are consecutive on $C$. Thus, $C-A_0$ consists of $|A_0|$ nonempty paths and $G-A_0$ has a component distinct from $H$.
+
+For each component $F$ of $G-A_0$ distinct from $H$, let $r(F)$ be the number of these paths in $F$. Choose $S_F\subseteq V(F)$ such that $2c(F-S_F)-|S_F|=\varphi(F)$. By~\eqref{cost}, $\varphi(F)\ge2$, so $F-S_F$ is nonempty. Let $S=A_0\cup\bigcup_{F\ne H}S_F$, where the union is taken over all components of $G-A_0$ distinct from $H$. Since $H$ is a component of $G-S$, we have $c(G-S)=1+\sum_{F\ne H}c(F-S_F)\ge2$. By the $2$-toughness of $G$,
+\[
+ |A_0|+\sum_{F\ne H}|S_F|=|S|\ge2c(G-S)
+ =2+2\sum_{F\ne H}c(F-S_F).
+\]
+It follows from Proposition~\ref{local} and~\eqref{long} that
+\[
+ |A_0|\ge2+\sum_{F\ne H}\varphi(F)
+ \ge2+\sum_{F\ne H}r(F)=2+|A_0|,
+\]
+a contradiction. This proves Theorem~\ref{main}.
+\end{proof}
+
+\par\removelastskip\Needspace*{7\baselineskip}
+\vspace{5mm}
+\noindent
+{\bf Acknowledgments}
+\vspace{3mm}
+
+This work was supported by the National Natural Science Foundation of China (No. 12371361) and the Distinguished Youth Foundation of Henan Province (No. 242300421045).
+
+\vspace{5mm}
+\noindent
+{\bf Declaration of competing interest}
+\vspace{3mm}
+
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\vspace{5mm}
+\noindent
+{\bf Data availability}
+\vspace{3mm}
+
+No data was used for the research described in this paper.
+
+\vspace{5mm}
+\noindent
+{\bf AI assistance}
+\vspace{3mm}
+
+The authors used AI tools as an assistance in the development of the paper. All arguments in the paper have been independently written and verified by the authors, who take full responsibility for the contents of the paper.
+
+\begin{thebibliography}{99}
+\hypersetup{urlcolor=black}
+\setlength{\rightskip}{0pt plus .85em}
+
+\bibitem{BO} K. Bari, M.E. O'Sullivan, \href{https://doi.org/10.2140/involve.2017.10.801}{The Hamiltonian problem and $t$-path traceable graphs}, \emph{Involve} \textbf{10} (2017) 801-812.
+
+\bibitem{BBS} D. Bauer, H. Broersma, E. Schmeichel, \href{https://doi.org/10.1007/s00373-006-0649-0}{Toughness in graphs -- a survey}, \emph{Graphs Combin.} \textbf{22} (2006) 1-35.
+
+\bibitem{BBV} D. Bauer, H.J. Broersma, H.J. Veldman, \href{https://doi.org/10.1016/S0166-218X(99)00141-9}{Not every $2$-tough graph is Hamiltonian}, \emph{Discrete Appl. Math.} \textbf{99} (2000) 317-321.
+
+\bibitem{BPP} H. Broersma, V. Patel, A. Pyatkin, \href{https://doi.org/10.1002/jgt.21734}{On toughness and hamiltonicity of $2K_2$-free graphs}, \emph{J. Graph Theory} \textbf{75} (2014) 244-255.
+
+\bibitem{CFL} X. Chen, A. Fan, R. Liu, \href{https://arxiv.org/abs/2612.05315v2}{A proof of the Ota-Sanka conjecture on Hamilton cycles}, arXiv:2612.05315.
+
+\bibitem{CFS} G. Chen, F. Folz, S. Shan, \href{https://arxiv.org/abs/2612.22466v2}{A proof of Chv\'atal's toughness conjecture}, arXiv:2612.22466.
+
+\bibitem{CFT} S. Chiba, M. Furuya, S. Tsuchiya, \href{https://doi.org/10.1007/s00373-015-1673-8}{Dominating cycles and forbidden pairs containing $P_5$}, \emph{Graphs Combin.} \textbf{32} (2016) 1773-1788.
+
+\bibitem{Chvatal1973} V. Chv\'atal, \href{https://doi.org/10.1016/0012-365X(73)90138-6}{Tough graphs and hamiltonian circuits}, \emph{Discrete Math.} \textbf{5} (1973) 215-228.
+
+\bibitem{CE} V. Chv\'atal, P. Erd\H{o}s, \href{https://doi.org/10.1016/0012-365X(72)90079-9}{A note on Hamiltonian circuits}, \emph{Discrete Math.} \textbf{2} (1972) 111-113.
+
+\bibitem{DJMV} M. Dyer, M. Jerrum, H. M\"uller, K. Vu\v{s}kovi\'c, \href{https://doi.org/10.1137/20M1347747}{Counting weighted independent sets beyond the permanent}, \emph{SIAM J. Discrete Math.} \textbf{35} (2021) 1503-1524.
+
+\bibitem{EJKS} H. Enomoto, B. Jackson, P. Katerinis, A. Saito, \href{https://doi.org/10.1002/jgt.3190090106}{Toughness and the existence of $k$-factors}, \emph{J. Graph Theory} \textbf{9} (1985) 87-95.
+
+\bibitem{Gallai} T. Gallai, \href{https://doi.org/10.1007/BF02020961}{Transitiv orientierbare Graphen}, \emph{Acta Math. Acad. Sci. Hungar.} \textbf{18} (1967) 25-66.
+
+\bibitem{GS} Y. Gao, S. Shan, \href{https://doi.org/10.1016/j.disc.2022.113069}{Hamiltonian cycles in $7$-tough $(P_3\cup 2P_1)$-free graphs}, \emph{Discrete Math.} \textbf{345} (2022) 113069.
+
+\bibitem{GJS} E. Grimm, A. Johnsen, S. Shan, \href{https://doi.org/10.1016/j.disc.2023.113578}{Existence of $2$-factors in tough graphs without forbidden subgraphs}, \emph{Discrete Math.} \textbf{346} (2023) 113578.
+
+\bibitem{Jung} H.A. Jung, \href{https://doi.org/10.1016/0095-8956(78)90013-8}{On a class of posets and the corresponding comparability graphs}, \emph{J. Combin. Theory Ser. B} \textbf{24} (1978) 125-133.
+
+\bibitem{LBZ} B. Li, H.J. Broersma, S. Zhang, \href{https://doi.org/10.7151/dmgt.1897}{Forbidden subgraphs for hamiltonicity of $1$-tough graphs}, \emph{Discuss. Math. Graph Theory} \textbf{36} (2016) 915-929.
+
+\bibitem{LT} H. Liu, Y. Tian, \href{https://arxiv.org/abs/2608.13963v1}{Hamiltonian cycles and Hamiltonian paths in $2k$-connected, $1$-tough and $(P_3\cup kP_1)$-free graphs}, arXiv:2608.13963.
+
+\bibitem{LWZ} Y. Lu, Q. Wu, Q. Zhou, \href{https://arxiv.org/abs/2607.19862v2}{Hamiltonian cycles in $7$-tough $(P_4\cup P_1)$-free graphs}, arXiv:2607.19862.
+
+\bibitem{Nguyen} T.H. Nguyen, \href{https://arxiv.org/abs/2512.24907v4}{Polynomial $\chi$-boundedness for excluding $P_5$}, arXiv:2512.24907.
+
+\bibitem{NZ} B. Ning, S. Zhang, \href{https://doi.org/10.1016/j.disc.2013.04.023}{Ore- and Fan-type heavy subgraphs for Hamiltonicity of $2$-connected graphs}, \emph{Discrete Math.} \textbf{313} (2013) 1715-1725.
+
+\bibitem{OS} K. Ota, M. Sanka, \href{https://doi.org/10.1002/jgt.22852}{Hamiltonian cycles in $2$-tough $2K_2$-free graphs}, \emph{J. Graph Theory} \textbf{101} (2022) 769-781.
+
+\bibitem{OSK} K. Ota, M. Sanka, \href{https://doi.org/10.1016/j.disc.2023.113841}{Some conditions for hamiltonian cycles in $1$-tough $(K_2\cup kK_1)$-free graphs}, \emph{Discrete Math.} \textbf{347} (2024) 113841.
+
+\bibitem{Sanka} M. Sanka, \href{https://doi.org/10.1002/jgt.22916}{Forbidden subgraphs and $2$-factors in $3/2$-tough graphs}, \emph{J. Graph Theory} \textbf{103} (2023) 271-284.
+
+\bibitem{Shan2k} S. Shan, \href{https://doi.org/10.1002/jgt.22526}{Hamiltonian cycles in $3$-tough $2K_2$-free graphs}, \emph{J. Graph Theory} \textbf{94} (2020) 349-363.
+
+\bibitem{ShanP3} S. Shan, \href{https://doi.org/10.37236/8657}{Hamiltonian cycles in tough $(P_2\cup P_3)$-free graphs}, \emph{Electron. J. Combin.} \textbf{28} (2021) P1.36.
+
+\bibitem{ShanP4} S. Shan, \href{https://doi.org/10.1002/jgt.70090}{Hamiltonian cycles in tough $(P_4\cup P_1)$-free graphs}, \emph{J. Graph Theory} \textbf{113} (2026) 703-721.
+
+\bibitem{ST} S. Shan, A. Tanyel, \href{https://doi.org/10.1016/j.disc.2026.115364}{Hamilton cycles in tough $(2P_2\cup P_1)$-free graphs}, \emph{Discrete Math.} \textbf{349} (2026) 115364.
+
+\bibitem{XLZ} L. Xu, C. Li, B. Zhou, \href{https://doi.org/10.1016/j.disc.2023.113755}{Hamiltonicity of $1$-tough $(P_2\cup kP_1)$-free graphs}, \emph{Discrete Math.} \textbf{347} (2024) 113755.
+
+\par\pagebreak
+\end{thebibliography}
+\end{document}

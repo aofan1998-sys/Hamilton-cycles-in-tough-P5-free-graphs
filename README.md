@@ -3,22 +3,30 @@
 **Ao Fan and Ruifang Liu**  
 School of Mathematics and Statistics, Zhengzhou University
 
-[Read the paper (PDF, 52 pages)](./Hamilton_cycles_in_P5_free_graphs.pdf)
+[Read the paper (PDF, 28 pages)](./Hamilton_cycles_in_P5_free_graphs.pdf) · [LaTeX source](./Hamilton_cycles_in_P5_free_graphs.tex)
 
-**Theorem 1.1.** Every 5/2-tough P₅-free graph on at least three vertices has a Hamilton cycle.
+## Main result
 
-A graph is P₅-free if it contains no induced path on five vertices. It is 5/2-tough if every set of vertices whose deletion leaves *c* ≥ 2 components has size at least 5*c*/2.
+**Theorem 1.1.** Every 2-tough P₅-free graph of order at least three has a Hamilton cycle.
 
-P₅ is the only connected linear forest on five vertices. Combining our theorem with earlier results for the six disconnected cases gives a uniform bound in Chvátal’s toughness conjecture. For each linear forest *R* on five vertices, every 14-tough graph on at least three vertices with no induced copy of *R* has a Hamilton cycle.
+A graph is **P₅-free** if it contains no induced path on five vertices. It is **2-tough** if every vertex set $S$ whose deletion leaves $c \ge 2$ components satisfies $|S| \ge 2c$.
 
-## Does 3/2-toughness suffice for P₅-free graphs?
+Of the seven linear forests on five vertices, $P_5$ is the only connected one. For each of the six disconnected linear forests $R$, earlier work established Chvátal’s toughness conjecture for $R$-free graphs. Theorem 1.1 gives a toughness bound of 2 for the remaining case.
 
-For every positive integer *k*, [Chvátal’s construction](https://doi.org/10.1016/0012-365X%2873%2990138-6) gives a split graph with toughness 3*k*/(2*k* + 1) and no Hamilton cycle. These graphs are P₅-free, and their toughness approaches 3/2 from below. Thus no constant smaller than 3/2 can suffice.
+## Proof outline
 
-[Grimm, Johnsen and Shan](https://doi.org/10.1016/j.disc.2023.113578) proved that every 3/2-tough P₅-free graph on at least three vertices has a 2-factor, a collection of vertex-disjoint cycles covering all vertices. The question is whether one can always choose this 2-factor to be a single cycle.
+Suppose that a 2-tough P₅-free graph $G$ of order at least three has no Hamilton cycle. Let $C$ be a longest cycle in $G$, let $H$ be a component of $G-V(C)$, and let $A_0$ be the set of neighbors of $H$ on $C$. No two vertices of $A_0$ are consecutive on $C$, so $C-A_0$ consists of $|A_0|$ nonempty paths.
 
-## Proof idea
+Several of these paths may lie in the same component of $G-A_0$. For each component $F$ of $G-A_0$ distinct from $H$, let $r(F)$ count the paths it contains. Proposition 2.1 yields a set $S_F \subseteq V(F)$ satisfying
 
-Let *C* be a longest cycle and let *H* be a component outside *C*. Deleting the neighbors of *H* from *C* leaves a collection of paths. Several of these paths may still lie in the same component of the remaining graph, so counting paths alone does not give a contradiction.
+$$
+2c(F-S_F)-|S_F| \ge r(F),
+$$
 
-Proposition 2.1 (page 4) treats the paths in each component together. If we cannot rearrange them to extend *C* through *H*, we use their endpoints to find a cut within that component. Combining these cuts and counting *H* separately gives a contradiction to 5/2-toughness.
+where $c(J)$ denotes the number of components of a graph $J$. Taking the union of $A_0$ and all the sets $S_F$ gives a vertex cut $S$. Since $H$ remains a separate component, summing the inequalities gives
+
+$$
+2c(G-S)-|S| \ge 2+\sum_{F\ne H} r(F)-|A_0|=2,
+$$
+
+contrary to 2-toughness.
